@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-07-14T16:23:44.190Z",
+  "graphs": [
+    {
+      "id": "new-objective-6",
+      "title": "World view - node type atlas and group models",
+      "graphType": "graph",
+      "specVersion": 1
+    },
+    {
+      "id": "world-projects",
+      "title": "Personal projects",
+      "graphType": "graph",
+      "specVersion": 1
+    },
+    {
+      "id": "mock-enterprise-system",
+      "title": "Mock Enterprise — system map",
+      "graphType": "graph",
+      "specVersion": 1
+    },
+    {
+      "id": "node-material-finishes",
+      "title": "Node material finishes — dim bubbles and pyramid stone",
+      "graphType": "graph",
+      "specVersion": 10
+    },
+    {
+      "id": "inline-node-notes",
+      "title": "Inline node notes",
+      "graphType": "graph",
+      "specVersion": 4
+    },
+    {
+      "id": "world-project-object",
+      "title": "World project relationship object",
+      "graphType": "governance",
+      "specVersion": 1
+    },
+    {
+      "id": "project-ground-tab",
+      "title": "Persistent Project Ground tab",
+      "graphType": "graph",
+      "specVersion": 5
+    },
+    {
+      "id": "spec-readiness-gate",
+      "title": "Spec readiness gate — plan before programming",
+      "graphType": "governance",
+      "specVersion": 2
+    },
+    {
+      "id": "test-completion-progress",
+      "title": "Test completion -> contributor progress",
+      "graphType": "event-workflow",
+      "specVersion": 1
+    },
+    {
+      "id": "rendered-agent-markdown",
+      "title": "Rendered Markdown agent responses",
+      "graphType": "graph",
+      "specVersion": 1
+    },
+    {
+      "id": "shareable-feature-card",
+      "title": "Shareable interactive feature card",
+      "graphType": "product-design",
+      "specVersion": 1
+    },
+    {
+      "id": "proposal-view-demo",
+      "title": "Proposal graph presentation demo",
+      "graphType": "product-demo",
+      "specVersion": 1
+    },
+    {
+      "id": "mock-enterprise-ml-pipeline",
+      "title": "Risk scoring — ML pipeline",
+      "graphType": "ml-pipeline",
+      "specVersion": 1
+    },
+    {
+      "id": "enterprise-team",
+      "title": "Enterprise Team Features",
+      "graphType": "graph",
+      "specVersion": 1
+    }
+  ]
+}

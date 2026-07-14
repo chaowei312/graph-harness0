@@ -1,0 +1,169 @@
+{
+  "title": "Persistent Project Ground tab",
+  "graphType": "graph",
+  "specVersion": 5,
+  "nodes": [
+    {
+      "id": "ground-tab-identity",
+      "label": "Project Ground navigation anchor",
+      "x": 401,
+      "y": 378,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "The generated directory graph is presented as the persistent Project Ground: a code-derived, read-only audit surface from which authored graphs branch.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "ground-tab-persistence",
+      "label": "Persistent ground-tab lifecycle",
+      "x": 599,
+      "y": 378,
+      "state": "committed",
+      "specType": "module",
+      "note": "Catalog discovery normalizes the persisted tab list so the project directory graph stays first and cannot be dismissed. Staleness remains visible because drift is audit information, not a reason to hide the ground.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "authored-tab-retention",
+      "label": "Existing authored graphs remain open",
+      "x": 695,
+      "y": 295,
+      "state": "committed",
+      "specType": "module",
+      "note": "Tab reconciliation removes only graph IDs that no longer exist in the catalog. An authored graph whose grounding is stale remains a normal closeable working tab with the existing outdated badge and restore affordance.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "ground-instance-isolation",
+      "label": "One Project Ground per instance",
+      "x": 790,
+      "y": 378,
+      "state": "committed",
+      "specType": "policy",
+      "note": "Each running graph-harness port uses an isolated graph directory and metadata directory for one project root. Authored graphs are shown only beside the Project Ground they describe.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "ground-tab-verification",
+      "label": "Project Ground tab verification",
+      "x": 500,
+      "y": 295,
+      "state": "committed",
+      "specType": "test-scope",
+      "note": "Verify deterministic tab normalization and exercise the pinned tab, keyboard activation, ordinary tab closing, and stale-state presentation in the live app.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "world-return-ground-snap",
+      "label": "World return smoothly focuses Ground root",
+      "x": 500,
+      "y": 500,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "Desk activation from World ignores the previously viewed authored canvas, opens the instance Project Ground, and uses one continuous camera focus whose target follows the directory root during initial layout settling.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "catalog-to-ground-tab",
+      "from": "ground-tab-persistence",
+      "to": "ground-tab-identity",
+      "type": "directed",
+      "state": "committed",
+      "label": "pins known directory graph",
+      "informationType": "directory-graph catalog identity and tab lifecycle"
+    },
+    {
+      "id": "catalog-retains-authored-tabs",
+      "from": "ground-tab-persistence",
+      "to": "authored-tab-retention",
+      "type": "directed",
+      "state": "committed",
+      "label": "keeps known canvases despite staleness",
+      "informationType": "catalog graph IDs, authored tab IDs, and independent outdated metadata"
+    },
+    {
+      "id": "instance-selects-ground",
+      "from": "ground-tab-persistence",
+      "to": "ground-instance-isolation",
+      "type": "directed",
+      "state": "committed",
+      "label": "binds tabs to one ground",
+      "informationType": "project root, isolated graph directory, metadata directory, and listening port"
+    },
+    {
+      "id": "world-return-centers-root",
+      "from": "ground-tab-identity",
+      "to": "world-return-ground-snap",
+      "type": "directed",
+      "state": "committed",
+      "label": "smoothly focuses root on World return",
+      "informationType": "Project Ground graph ID, directory root node ID, viewport dimensions, and settled Desk layout"
+    }
+  ],
+  "groups": [
+    {
+      "id": "project-ground-navigation",
+      "label": "Project Ground navigation",
+      "color": "#4da3ff",
+      "nodes": [
+        "ground-tab-identity",
+        "ground-tab-persistence",
+        "authored-tab-retention",
+        "ground-tab-verification",
+        "ground-instance-isolation",
+        "world-return-ground-snap"
+      ],
+      "edges": [
+        "catalog-to-ground-tab",
+        "catalog-retains-authored-tabs",
+        "instance-selects-ground",
+        "world-return-centers-root"
+      ],
+      "note": "A durable navigation anchor over generated code structure; authored graphs remain flexible working documents."
+    }
+  ]
+}

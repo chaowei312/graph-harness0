@@ -1,0 +1,286 @@
+{
+  "title": "Enterprise Team Features",
+  "graphType": "graph",
+  "specVersion": 1,
+  "nodes": [
+    {
+      "id": "n_vision",
+      "label": "Vision",
+      "x": 0,
+      "y": -550,
+      "state": "committed",
+      "note": "Deployed graph-harness as a team server.\nWhen a member logs in, they see:\n\n1. Their assigned work zones highlighted on the directory graph\n2. Everyone's contributions colored by person, faded by recency\n3. Each member's own design-concept graph for their modules\n4. File visibility scoped to their permission level\n\nGoal: inspect anyone's ideas, discuss gaps, coordinate work —\nwithout walking to their desk or scheduling a call.\n\nAI-era assumption: contribution frequency is per-hour, not\nper-day. The heatmap must reflect that."
+    },
+    {
+      "id": "n_auth",
+      "label": "Server Accounts",
+      "x": -500,
+      "y": -350,
+      "state": "committed",
+      "note": "Replace the current local-only Claude CLI auth check\nwith actual server-side user accounts.\n\nExisting: routes/auth.mjs reads ~/.claude/.credentials.json\nand reports Claude login status. No user identity.\n\nNeeded:\n  - User record: { id, name, email, role, team }\n  - Auth: JWT or session cookie on login\n  - Roles: admin (project owner), lead, member, viewer\n  - Session: who is currently viewing, last active timestamp\n  - SSO integration point (SAML/OIDC) for enterprise\n\nEvery API request carries the user identity.\nThe server knows WHO is asking, not just that someone is."
+    },
+    {
+      "id": "n_permissions",
+      "label": "File Visibility & Permissions",
+      "x": -500,
+      "y": -150,
+      "state": "committed",
+      "note": "Control what files each user can SEE and EDIT.\n\nPermission model:\n  - Admin: sees everything, edits everything\n  - Lead: sees everything in their team's scope,\n    edits within their assigned directories\n  - Member: sees their assigned directories + shared,\n    edits within their assignment only\n  - Viewer: sees assigned scope, read-only\n\nStorage: .graph-harness/permissions.json\n  { rules: [\n    { user: 'alice', scope: ['src/auth/', 'src/session/'], role: 'lead' },\n    { user: 'bob',   scope: ['src/api/'],                  role: 'member' },\n    { team: 'infra', scope: ['src/core/', 'config/'],      role: 'lead' }\n  ]}\n\nEnforcement:\n  - Directory graph: files outside scope are HIDDEN or grayed\n  - File tree: only shows permitted files\n  - Code viewer: blocks access to out-of-scope files\n  - Graph elements grounded to hidden files: show as locked nodes\n  - API endpoints: 403 on out-of-scope reads/writes"
+    },
+    {
+      "id": "n_assignment",
+      "label": "Work Assignment Map",
+      "x": -200,
+      "y": -350,
+      "state": "committed",
+      "note": "Admin/lead assigns directory scopes to team members.\n\nStorage: .graph-harness/assignments.json\n  { assignments: [\n    { user: 'alice', directories: ['src/auth/', 'src/session/'],\n      label: 'Auth & Session', since: '2026-06-28T10:00:00Z' },\n    { user: 'bob', directories: ['src/api/', 'routes/'],\n      label: 'API Layer', since: '2026-06-28T10:00:00Z' }\n  ]}\n\nVisualization on directory graph:\n  - Assigned zones get a translucent overlay in the assignee's color\n  - Folder hub nodes show the assignee's name tag\n  - Unassigned zones have no overlay (neutral territory)\n  - Overlapping assignments (two people on same dir) show split colors\n\nWhen you log in:\n  Your assigned zones are highlighted.\n  Others' zones are visible but dimmed."
+    },
+    {
+      "id": "n_team_dirgraph",
+      "label": "Team Directory Graph",
+      "x": 150,
+      "y": -350,
+      "state": "ghost",
+      "note": "The existing directory graph (🗺) extended for teams.\n\nCurrently: file dots colored by contributor hue + heat scalar.\nSelector toggles project view vs member view.\n\nExtended:\n  - Each contributor has a distinct hue (already works)\n  - Within one contributor's color, TEMPORAL GRADIENT:\n    bright = worked on recently, faded = worked on earlier\n  - Assignment overlay zones (translucent regions)\n  - Permission masking (hidden files not rendered)\n  - Online presence indicators (who is viewing right now)\n\nThe key change is the heatmap must show TIME WITHIN a session,\nnot just 'most recent commit.' See hourly heatmap node."
+    },
+    {
+      "id": "n_hourly_heat",
+      "label": "Hourly Heatmap",
+      "x": 150,
+      "y": -150,
+      "state": "committed",
+      "note": "### The AI-era heatmap\n\nGit's contribution graph: 1 square per day.\nOur heatmap: per-hour granularity within each contributor.\n\n**Example:** Alice's color is red.\nShe worked on src/auth/ from 9-11am, then src/api/ from 11am-1pm.\n\n  src/auth/  → light red (2 hours ago)\n  src/api/   → bright red (just now)\n  src/core/  → no red (she hasn't touched it)\n\n**Data needed:** not just lastTs per file, but ALL commits\nwith timestamps. The current gitActivity() only stores the\nmost recent commit per file.\n\nChange: gitActivity() → gitTimeline()\n  Per file: [{ ts, author, agent }, ...] (all commits, not just last)\n\nHeat calculation per file per contributor:\n  hoursSinceTouch = (now - lastTs) / 3600\n  heat = max(0, 1 - hoursSinceTouch / WINDOW_HOURS)\n  WINDOW_HOURS default = 8 (one workday)\n\nSo within an 8-hour window:\n  Just touched → heat 1.0 (full brightness)\n  4 hours ago  → heat 0.5 (half brightness)\n  8+ hours ago → heat 0.0 (contributor's cold color)\n\n**Timeline ribbon** (optional):\n  Below the directory graph, a horizontal timeline\n  showing file-touch events as colored dots on a time axis.\n  Scrub to see the heatmap at any point in time."
+    },
+    {
+      "id": "n_git_timeline",
+      "label": "gitTimeline() — full commit history",
+      "x": -200,
+      "y": -150,
+      "state": "committed",
+      "note": "Extend the existing gitActivity() in src/dirgraph.mjs.\n\nCurrent: per-file { count, lastTs, author, agent }\n  → only the MOST RECENT commit per file\n\nNew: per-file [{ ts, author, agent }, ...]\n  → ALL commits, ordered newest-first\n  → enables hourly/daily/weekly heatmap at any time window\n\nThe git log command already captures per-commit timestamps\nin seconds (%at). The change is to ACCUMULATE all entries\ninstead of keeping only the first.\n\nAlso add:\n  - Commit hash (%H) for linking to git history\n  - Lines changed (--numstat) for weighting\n\nPerformance: large repos may have 10K+ commits.\nOptimize: --since=<7d|30d|90d> flag to limit history depth.\nDefault: last 7 days for hourly view, full history for overview."
+    },
+    {
+      "id": "n_member_graph",
+      "label": "Per-Member Concept Graph",
+      "x": 500,
+      "y": -350,
+      "state": "ghost",
+      "note": "### Each member's own design map\n\nEvery team member gets a personal graph for their assigned modules.\nThis is their CONCEPT MAP — how they think about their piece.\n\n**What it contains:**\n- Nodes for each component/module they own\n- Edges for data flow and dependencies within their scope\n- Ghost nodes for planned work\n- Notes on design decisions, trade-offs, open questions\n\n**Why it matters:**\n- A lead can open Alice's graph and see her mental model\n  of the auth system without interrupting her\n- Gaps between Alice's graph and the team graph = misalignment\n- Two members' graphs overlapping on the same files =\n  potential conflict to resolve early\n- New team members read existing concept graphs to onboard\n\n**How it works:**\n- Stored as graphs/<username>-<scope>.graph.json\n- Scoped to the member's assigned directories\n- Grounded to their files (open-cover tracks completeness)\n- Visible to the member + their lead + admins\n- Viewers with permission see read-only\n\n**Team integration:**\n- The TEAM graph is the union/superset\n- Per-member graphs are subgraphs the team graph can drill into\n- Disagreements between member graphs surface as conflicts\n  (the existing conflict detection in analysis-cmds.mjs)"
+    },
+    {
+      "id": "n_team_dashboard",
+      "label": "Team Dashboard (login view)",
+      "x": 500,
+      "y": -150,
+      "state": "ghost",
+      "note": "What you see when you log into the deployed server.\n\nLayout:\n  - Left: your assigned zones highlighted on the team dirgraph\n  - Center: your personal concept graph (your modules)\n  - Right: activity feed — recent commits by all team members\n  - Bottom: timeline ribbon with hourly heatmap scrubber\n\nFor a lead/admin:\n  - Dropdown to switch to any member's view\n  - Overlay showing ALL assignments as colored zones\n  - Gaps report: which directories have no assignee\n  - Conflict report: which files have overlapping assignments\n\nFor a member:\n  - Their zones bright, others dimmed\n  - 'What changed in my scope since yesterday' summary\n  - Pending review requests (from the review gate)"
+    },
+    {
+      "id": "n_presence",
+      "label": "Online Presence",
+      "x": 200,
+      "y": 50,
+      "state": "committed",
+      "note": "Show who is currently active on the server.\n\nOn the directory graph:\n  - Small avatar/dot next to files currently being viewed\n  - Pulsing indicator on files being edited right now\n\nIn the sidebar:\n  - Team roster with online/offline/away status\n  - 'Alice is viewing src/auth/handler.mjs' real-time\n\nImplementation: WebSocket or SSE for live updates.\nPolling fallback at 5s intervals for simpler deployments."
+    },
+    {
+      "id": "n_api_team",
+      "label": "Team API Endpoints",
+      "x": -200,
+      "y": 50,
+      "state": "committed",
+      "note": "New routes for team features.\n\nGET  /api/team/members          → roster + online status\nGET  /api/team/assignments       → all assignment maps\nPUT  /api/team/assignments       → admin sets assignments\nGET  /api/team/permissions       → visibility rules\nPUT  /api/team/permissions       → admin sets permissions\nGET  /api/team/activity?hours=8  → hourly activity feed\nGET  /api/team/heatmap?user=X&window=8h  → per-user heat data\nGET  /api/team/graphs            → list per-member concept graphs\nGET  /api/team/gaps              → unassigned + uncovered areas\nGET  /api/team/conflicts         → overlapping assignments\n\nAll endpoints respect permissions —\na member can't read another member's full graph\nunless they have viewer access to that scope."
+    },
+    {
+      "id": "n_storage",
+      "label": "Team Metadata Storage",
+      "x": -500,
+      "y": 50,
+      "state": "committed",
+      "note": ".graph-harness/ additions for team features:\n\n  users.json        → user accounts + roles\n  assignments.json  → directory-to-user mapping\n  permissions.json  → file visibility rules\n  presence.json     → transient: who is online (or in-memory)\n\ngraphs/ additions:\n  <username>-<scope>.graph.json → per-member concept graphs\n  team-overview.graph.json      → the shared team graph\n\nAll team metadata respects the same JSON-file pattern\nas existing .graph-harness/ files (project.json, chat-tree.json).\nNo database dependency."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_auth_to_perm",
+      "from": "n_auth",
+      "to": "n_permissions",
+      "type": "directed",
+      "state": "committed",
+      "label": "identity → access rules"
+    },
+    {
+      "id": "e_auth_to_dashboard",
+      "from": "n_auth",
+      "to": "n_team_dashboard",
+      "type": "directed",
+      "state": "ghost",
+      "label": "login → personalized view"
+    },
+    {
+      "id": "e_perm_to_dirgraph",
+      "from": "n_permissions",
+      "to": "n_team_dirgraph",
+      "type": "directed",
+      "state": "ghost",
+      "label": "masks hidden files"
+    },
+    {
+      "id": "e_perm_to_memgraph",
+      "from": "n_permissions",
+      "to": "n_member_graph",
+      "type": "directed",
+      "state": "ghost",
+      "label": "scopes visibility"
+    },
+    {
+      "id": "e_assign_to_dirgraph",
+      "from": "n_assignment",
+      "to": "n_team_dirgraph",
+      "type": "directed",
+      "state": "ghost",
+      "label": "renders zone overlays"
+    },
+    {
+      "id": "e_assign_to_memgraph",
+      "from": "n_assignment",
+      "to": "n_member_graph",
+      "type": "directed",
+      "state": "ghost",
+      "label": "scopes personal graph"
+    },
+    {
+      "id": "e_timeline_to_heat",
+      "from": "n_git_timeline",
+      "to": "n_hourly_heat",
+      "type": "directed",
+      "state": "committed",
+      "label": "full commit history → per-hour buckets"
+    },
+    {
+      "id": "e_heat_to_dirgraph",
+      "from": "n_hourly_heat",
+      "to": "n_team_dirgraph",
+      "type": "directed",
+      "state": "ghost",
+      "label": "temporal color gradient"
+    },
+    {
+      "id": "e_dirgraph_to_dashboard",
+      "from": "n_team_dirgraph",
+      "to": "n_team_dashboard",
+      "type": "directed",
+      "state": "ghost",
+      "label": "left panel"
+    },
+    {
+      "id": "e_memgraph_to_dashboard",
+      "from": "n_member_graph",
+      "to": "n_team_dashboard",
+      "type": "directed",
+      "state": "ghost",
+      "label": "center panel"
+    },
+    {
+      "id": "e_presence_to_dirgraph",
+      "from": "n_presence",
+      "to": "n_team_dirgraph",
+      "type": "directed",
+      "state": "ghost",
+      "label": "live avatars on files"
+    },
+    {
+      "id": "e_presence_to_dashboard",
+      "from": "n_presence",
+      "to": "n_team_dashboard",
+      "type": "directed",
+      "state": "committed",
+      "label": "roster + status"
+    },
+    {
+      "id": "e_api_to_all",
+      "from": "n_api_team",
+      "to": "n_team_dashboard",
+      "type": "directed",
+      "state": "committed",
+      "label": "serves all team data"
+    },
+    {
+      "id": "e_storage_to_auth",
+      "from": "n_storage",
+      "to": "n_auth",
+      "type": "directed",
+      "state": "committed",
+      "label": "users.json"
+    },
+    {
+      "id": "e_storage_to_assign",
+      "from": "n_storage",
+      "to": "n_assignment",
+      "type": "directed",
+      "state": "committed",
+      "label": "assignments.json"
+    },
+    {
+      "id": "e_storage_to_perm",
+      "from": "n_storage",
+      "to": "n_permissions",
+      "type": "directed",
+      "state": "committed",
+      "label": "permissions.json"
+    },
+    {
+      "id": "e_storage_to_memgraph",
+      "from": "n_storage",
+      "to": "n_member_graph",
+      "type": "directed",
+      "state": "committed",
+      "label": "<user>-<scope>.graph.json"
+    }
+  ],
+  "groups": [
+    {
+      "id": "grp_identity",
+      "label": "Identity & Access",
+      "color": "#2d5a88",
+      "nodes": [
+        "n_auth",
+        "n_permissions",
+        "n_storage"
+      ],
+      "edges": []
+    },
+    {
+      "id": "grp_assignment",
+      "label": "Work Coordination",
+      "color": "#886622",
+      "nodes": [
+        "n_assignment",
+        "n_member_graph"
+      ],
+      "edges": []
+    },
+    {
+      "id": "grp_visualization",
+      "label": "Visualization",
+      "color": "#226644",
+      "nodes": [
+        "n_team_dirgraph",
+        "n_hourly_heat",
+        "n_git_timeline",
+        "n_presence"
+      ],
+      "edges": []
+    },
+    {
+      "id": "grp_surface",
+      "label": "User Surface",
+      "color": "#664488",
+      "nodes": [
+        "n_team_dashboard",
+        "n_api_team"
+      ],
+      "edges": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - graphs/**
+    - graph-runtime/**
+  render:
+    - index.qmd
+    - applications.qmd
+    - model.qmd
+    - safety.qmd
+    - demo.qmd
+    - graph.qmd
+
+website:
+  title: "Graph Harness"
+  search: true
+  page-navigation: true
+  navbar:
+    logo-alt: "Graph Harness"
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: applications.qmd
+        text: Feature Map
+      - href: model.qmd
+        text: Design Specs
+      - href: safety.qmd
+        text: Safety
+    right:
+      - href: demo.qmd
+        text: Demo
+      - icon: github
+        href: https://github.com/chaowei312/graph-harness0
+        aria-label: Graph Harness on GitHub
+  page-footer:
+    center: "Product introduction and inspectable design map · Graph Harness"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false
+    smooth-scroll: true
+    code-copy: true

@@ -1,0 +1,327 @@
+{
+  "title": "Test completion -> contributor progress",
+  "graphType": "event-workflow",
+  "specVersion": 1,
+  "nodes": [
+    {
+      "id": "test_completed",
+      "label": "Test completed",
+      "x": -420,
+      "y": 0,
+      "state": "committed",
+      "specType": "data-source",
+      "mediaType": "data-source",
+      "note": "A shell tool or explicit CLI caller emits a completed-test event containing the command, working directory, completion time, exit code, and bounded output. Both passing and failing completions are events."
+    },
+    {
+      "id": "hook_adapter",
+      "label": "Hook adapter",
+      "x": -260,
+      "y": 0,
+      "state": "committed",
+      "specType": "module",
+      "mediaType": "module",
+      "note": "Post-tool adapter recognizes actual test commands, normalizes Codex and Claude payload shapes, and returns within the hook latency budget. It never waits for an LLM.",
+      "grounding": {
+        "key": "json",
+        "label": "JSON",
+        "color": "#f59e0b",
+        "inner": "#ffc45c",
+        "outer": "#4a2503",
+        "extension": "json"
+      }
+    },
+    {
+      "id": "event_queue",
+      "label": "Durable event queue",
+      "x": -90,
+      "y": 0,
+      "state": "committed",
+      "specType": "data-source",
+      "mediaType": "data-source",
+      "note": "Write each event atomically under .graph-harness/test-events before dispatching background work. Pending and failed events remain inspectable; completion is recorded instead of silently dropping work.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "identity_gate",
+      "label": "Contributor identity gate",
+      "x": 80,
+      "y": -95,
+      "state": "committed",
+      "specType": "function",
+      "mediaType": "module",
+      "note": "Resolve an explicit event contributor or GRAPH_HARNESS_CONTRIBUTOR, or a single existing project-recognized md/<person> directory. Sanitize the directory segment. Ambiguous identity keeps the event pending and never writes into another person's folder.",
+      "constraint": "fixed",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "summary_agent",
+      "label": "Read-only summary agent",
+      "x": 80,
+      "y": 95,
+      "state": "committed",
+      "specType": "ml-service",
+      "mediaType": "ml-service",
+      "note": "The hook injects a required continuation into the active Codex or Claude agent, asking it to delegate a bounded summary subagent when supported. The agent reads redacted test output and returns concise summary prose, failures, coverage gaps, and a next action through the guarded CLI. Native Codex agent hooks are not currently executable, so no nested CLI is spawned. It cannot decide pass/fail; if the continuation is unavailable, the deterministic fallback is already written.",
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "fact_guard",
+      "label": "Deterministic fact guard",
+      "x": 255,
+      "y": 0,
+      "state": "committed",
+      "specType": "function",
+      "mediaType": "module",
+      "note": "The exit code is the sole authority for passing/failing. Agent fields are length-checked and sanitized. A passing label can never be inferred from generated prose.",
+      "constraint": "fixed",
+      "contract": {
+        "inputs": [
+          {
+            "id": "fact-event",
+            "label": "Completed event",
+            "type": "command + exit code + timestamp",
+            "edge": "e_queue_fact",
+            "node": "event_queue"
+          },
+          {
+            "id": "fact-summary",
+            "label": "Agent prose",
+            "type": "untrusted summary fields",
+            "edge": "e_agent_fact",
+            "node": "summary_agent"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "fact-doc",
+            "label": "Verified progress",
+            "type": "deterministic status + bounded prose",
+            "edge": "e_fact_writer",
+            "node": "progress_writer"
+          }
+        ],
+        "facets": [
+          {
+            "id": "status",
+            "label": "Status authority",
+            "value": "exit code, never the agent"
+          },
+          {
+            "id": "privacy",
+            "label": "Privacy",
+            "value": "secrets redacted; output bounded"
+          },
+          {
+            "id": "fallback",
+            "label": "Availability",
+            "value": "agent failure still yields factual progress"
+          }
+        ]
+      },
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "progress_writer",
+      "label": "Atomic progress writer",
+      "x": 425,
+      "y": 0,
+      "state": "committed",
+      "specType": "module",
+      "mediaType": "module",
+      "note": "Atomically replaces only the managed Current test progress block and preserves contributor-authored notes. The managed block stays at the top of testing.md and records exact command, scope, result, failures, gaps, and next action.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "testing_doc",
+      "label": "md/<person>/testing.md",
+      "x": 600,
+      "y": 0,
+      "state": "committed",
+      "specType": "data-source",
+      "mediaType": "data-source",
+      "note": "Constitution-required current-state record. The event pipeline updates its managed test section after every recognized completed test before review or PR readiness can be claimed.",
+      "grounding": {
+        "key": "markdown",
+        "label": "Markdown",
+        "color": "#94a3b8",
+        "inner": "#cbd5e1",
+        "outer": "#273244",
+        "extension": "md"
+      }
+    },
+    {
+      "id": "testevent_cli",
+      "label": "graph-harness testevent",
+      "x": -90,
+      "y": 145,
+      "state": "committed",
+      "specType": "endpoint",
+      "mediaType": "endpoint",
+      "note": "Explicit integration point for CI and non-hook runners. It records an event or processes a queued event through the same guarded pipeline.",
+      "binding": {
+        "provider": "local-cli"
+      },
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_test_hook",
+      "from": "test_completed",
+      "to": "hook_adapter",
+      "type": "directed",
+      "state": "committed",
+      "label": "post-tool payload"
+    },
+    {
+      "id": "e_hook_queue",
+      "from": "hook_adapter",
+      "to": "event_queue",
+      "type": "directed",
+      "state": "committed",
+      "label": "atomic enqueue"
+    },
+    {
+      "id": "e_cli_queue",
+      "from": "testevent_cli",
+      "to": "event_queue",
+      "type": "directed",
+      "state": "committed",
+      "label": "explicit emit"
+    },
+    {
+      "id": "e_queue_identity",
+      "from": "event_queue",
+      "to": "identity_gate",
+      "type": "directed",
+      "state": "committed",
+      "label": "resolve owner"
+    },
+    {
+      "id": "e_queue_agent",
+      "from": "event_queue",
+      "to": "summary_agent",
+      "type": "directed",
+      "state": "committed",
+      "label": "redacted output"
+    },
+    {
+      "id": "e_queue_fact",
+      "from": "event_queue",
+      "to": "fact_guard",
+      "type": "directed",
+      "state": "committed",
+      "label": "authoritative facts"
+    },
+    {
+      "id": "e_agent_fact",
+      "from": "summary_agent",
+      "to": "fact_guard",
+      "type": "directed",
+      "state": "committed",
+      "label": "untrusted prose"
+    },
+    {
+      "id": "e_identity_writer",
+      "from": "identity_gate",
+      "to": "progress_writer",
+      "type": "directed",
+      "state": "committed",
+      "label": "safe directory"
+    },
+    {
+      "id": "e_fact_writer",
+      "from": "fact_guard",
+      "to": "progress_writer",
+      "type": "directed",
+      "state": "committed",
+      "label": "verified progress"
+    },
+    {
+      "id": "e_writer_doc",
+      "from": "progress_writer",
+      "to": "testing_doc",
+      "type": "directed",
+      "state": "committed",
+      "label": "atomic managed-block update"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g_capture",
+      "label": "Capture without blocking",
+      "color": "#245f7c",
+      "nodes": [
+        "test_completed",
+        "hook_adapter",
+        "testevent_cli",
+        "event_queue"
+      ],
+      "edges": []
+    },
+    {
+      "id": "g_guard",
+      "label": "Agent-assisted, fact-controlled",
+      "color": "#5f4f82",
+      "nodes": [
+        "identity_gate",
+        "summary_agent",
+        "fact_guard"
+      ],
+      "edges": []
+    },
+    {
+      "id": "g_publish",
+      "label": "Constitution progress record",
+      "color": "#77602c",
+      "nodes": [
+        "progress_writer",
+        "testing_doc"
+      ],
+      "edges": []
+    }
+  ]
+}

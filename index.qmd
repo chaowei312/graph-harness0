@@ -1,0 +1,88 @@
+---
+title: "Graph Harness"
+description: "A graph-native environment for turning human intent into inspectable software constraints."
+---
+
+::: {.hero .full-bleed}
+::: {.hero-inner}
+::: {.eyebrow}
+Graph-constrained development
+:::
+
+# Design intent agents can inspect
+
+Graph Harness turns requirements, architecture, files, tests, people, and
+policies into editable graph elements. Humans refine the graph; agents receive
+the same typed context and deterministic build-readiness decision before code
+changes begin.
+
+::: {.hero-actions}
+[Explore the feature map](applications.qmd){.primary-action}
+[Read the design specification](model.qmd){.secondary-action}
+:::
+:::
+:::
+
+## One source of truth, several working views
+
+::: {.definition-grid}
+::: {.definition-card}
+### World
+
+Discover public graph content, open the personal vault card, and move into
+focused World surfaces. The Projects field currently opens one Mock Enterprise
+hyper-node that descends into its system graph.
+:::
+
+::: {.definition-card}
+### Graph Canvas
+
+Discuss a mostly elastic concept graph, add typed relationships, create
+subgraphs, and progressively fix the information boundaries that must not
+change during implementation.
+:::
+
+::: {.definition-card}
+### Project Desk
+
+Inspect the generated Project Ground directory graph, open grounded files,
+edit code, review affected specifications, and see test evidence on the same
+graph elements.
+:::
+:::
+
+## The working loop
+
+```{mermaid}
+flowchart LR
+  A["Express intent"] --> B["Shape an elastic graph"]
+  B --> C["Fix agreed boundaries"]
+  C --> D["Approve build scope"]
+  D --> E["Ground files and implement"]
+  E --> F["Run tests and publish evidence"]
+  F --> B
+```
+
+The graph document is plain JSON. The browser, CLI, hooks, tests, and different
+model providers all operate on that same document rather than reconstructing
+intent from a chat transcript.
+
+## See what exists—and what is still open
+
+The [Feature Map](applications.qmd) is an introduction to both the product and
+its design space. Each capability is labeled **Implemented**, **Designed**,
+**Planned**, or **Undefined**, and links to the graph that supports that claim.
+This keeps future intent visible without presenting it as shipped behavior.
+
+::: {.statement}
+**The central rule:** code may evolve only inside an approved, non-conflicting
+graph scope. Fixed grounded contracts remain no-touch boundaries until the user
+explicitly makes them elastic again.
+:::
+
+## Undefined is a useful state
+
+Graph Harness preserves unresolved design space. The project World currently
+contains one project hyper-node; it does not yet define the topology, schema,
+or lifecycle of surrounding ad-hoc event nodes. Undefined behavior stays
+undefined until it is designed with the user.

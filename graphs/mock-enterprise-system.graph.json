@@ -1,0 +1,180 @@
+{
+  "title": "Mock Enterprise — system map",
+  "graphType": "graph",
+  "specVersion": 1,
+  "nodes": [
+    {
+      "id": "github_endpoint",
+      "label": "GitHub endpoint",
+      "x": -400,
+      "y": -30,
+      "state": "committed",
+      "specType": "endpoint",
+      "mediaType": "endpoint",
+      "note": "External repository events enter through a stable, validated contract before reaching project code.",
+      "binding": {
+        "provider": "github"
+      },
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "api_module",
+      "label": "API contract",
+      "x": -213,
+      "y": -24,
+      "state": "committed",
+      "specType": "module",
+      "mediaType": "module",
+      "note": "The API module validates input, applies the request boundary, and emits one response shape.",
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "project_store",
+      "label": "Project store",
+      "x": -53,
+      "y": -23,
+      "state": "committed",
+      "specType": "data-source",
+      "mediaType": "data-source",
+      "note": "Project and activity records are accessed through the core transaction boundary.",
+      "binding": {
+        "provider": "postgres"
+      },
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "risk_ml",
+      "label": "Risk scoring",
+      "x": 137,
+      "y": -138,
+      "state": "committed",
+      "specType": "ml-service",
+      "mediaType": "ml-service",
+      "note": "A drill-down service boundary. Open this node to refine its feature, model, and delivery pipeline as a subgraph.",
+      "subgraph": "mock-enterprise-ml-pipeline",
+      "binding": {
+        "provider": "internal"
+      },
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "dashboard_module",
+      "label": "Operations dashboard",
+      "x": 185,
+      "y": 57,
+      "state": "committed",
+      "specType": "module",
+      "mediaType": "module",
+      "note": "The dashboard module combines current project state with scored operational signals.",
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "system_e1",
+      "from": "github_endpoint",
+      "to": "api_module",
+      "type": "directed",
+      "state": "committed",
+      "label": "repository event"
+    },
+    {
+      "id": "system_e2",
+      "from": "api_module",
+      "to": "project_store",
+      "type": "directed",
+      "state": "committed",
+      "label": "validated record"
+    },
+    {
+      "id": "system_e3",
+      "from": "project_store",
+      "to": "risk_ml",
+      "type": "directed",
+      "state": "committed",
+      "label": "feature view"
+    },
+    {
+      "id": "system_e4",
+      "from": "risk_ml",
+      "to": "dashboard_module",
+      "type": "directed",
+      "state": "committed",
+      "label": "risk signal"
+    },
+    {
+      "id": "system_e5",
+      "from": "project_store",
+      "to": "dashboard_module",
+      "type": "directed",
+      "state": "committed",
+      "label": "project state"
+    }
+  ],
+  "groups": [
+    {
+      "id": "system_g1",
+      "label": "Integration boundary",
+      "color": "#27577e",
+      "nodes": [
+        "github_endpoint",
+        "api_module"
+      ],
+      "edges": []
+    },
+    {
+      "id": "system_g2",
+      "label": "Data and decision",
+      "color": "#1e6a8a",
+      "nodes": [
+        "project_store",
+        "risk_ml"
+      ],
+      "edges": []
+    },
+    {
+      "id": "system_g3",
+      "label": "Product experience",
+      "color": "#334f78",
+      "nodes": [
+        "dashboard_module"
+      ],
+      "edges": []
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "title": "Spec readiness gate — plan before programming",
+  "graphType": "governance",
+  "specVersion": 2,
+  "nodes": [
+    {
+      "id": "approval_invariant",
+      "label": "Resolve graph doubt before code",
+      "x": -360,
+      "y": -150,
+      "state": "committed",
+      "specType": "contract",
+      "note": "Ground truth approved by the user. This governs every provider adapter; it is not a model prompt preference.",
+      "constraint": "fixed",
+      "contract": {
+        "inputs": [
+          {
+            "id": "intent",
+            "label": "User intent + elastic graph",
+            "type": "unresolved design"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "approved-spec",
+            "label": "Approved build scope",
+            "type": "versioned graph contract"
+          }
+        ],
+        "facets": [
+          {
+            "id": "no-premature-code",
+            "label": "No premature code",
+            "value": "Material open questions block programming"
+          },
+          {
+            "id": "provider-neutral",
+            "label": "Provider neutral",
+            "value": "Claude, GPT/Codex, DeepSeek, humans, and scripts use the same decision"
+          },
+          {
+            "id": "user-unlocks-fixed",
+            "label": "User authority",
+            "value": "Fixed elements cannot be touched until the user makes them elastic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readiness_core",
+      "label": "Readiness and element-type evaluator",
+      "x": -130,
+      "y": -150,
+      "state": "committed",
+      "specType": "module",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "cli_gate",
+      "label": "Model-independent CLI edit gate",
+      "x": 100,
+      "y": -150,
+      "state": "committed",
+      "specType": "module",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "hook_adapter",
+      "label": "Claude and Codex edit payload adapter",
+      "x": 330,
+      "y": -150,
+      "state": "committed",
+      "specType": "module",
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "agent_context",
+      "label": "Shared graph governance context",
+      "x": -15,
+      "y": 70,
+      "state": "committed",
+      "specType": "module",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "constitution_contract",
+      "label": "Constitution readiness rules",
+      "x": -245,
+      "y": 70,
+      "state": "committed",
+      "specType": "contract",
+      "grounding": {
+        "key": "markdown",
+        "label": "Markdown",
+        "color": "#94a3b8",
+        "inner": "#cbd5e1",
+        "outer": "#273244",
+        "extension": "md"
+      }
+    },
+    {
+      "id": "readiness_tests",
+      "label": "Readiness gate tests",
+      "x": 215,
+      "y": 70,
+      "state": "committed",
+      "specType": "test-scope",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "approval_invariant",
+      "to": "readiness_core",
+      "type": "directed",
+      "state": "committed",
+      "label": "evaluated as",
+      "informationType": "readiness policy"
+    },
+    {
+      "id": "e2",
+      "from": "readiness_core",
+      "to": "cli_gate",
+      "type": "directed",
+      "state": "committed",
+      "label": "blocking decisions",
+      "informationType": "gate findings"
+    },
+    {
+      "id": "e3",
+      "from": "cli_gate",
+      "to": "hook_adapter",
+      "type": "directed",
+      "state": "committed",
+      "label": "exit status",
+      "informationType": "allow or block"
+    },
+    {
+      "id": "e4",
+      "from": "readiness_core",
+      "to": "agent_context",
+      "type": "directed",
+      "state": "committed",
+      "label": "compact contract",
+      "informationType": "model-readable graph context"
+    },
+    {
+      "id": "e5",
+      "from": "constitution_contract",
+      "to": "readiness_core",
+      "type": "directed",
+      "state": "committed",
+      "label": "defines",
+      "informationType": "governance requirements"
+    },
+    {
+      "id": "e6",
+      "from": "readiness_tests",
+      "to": "readiness_core",
+      "type": "directed",
+      "state": "committed",
+      "label": "verifies",
+      "informationType": "test evidence"
+    },
+    {
+      "id": "e7",
+      "from": "readiness_tests",
+      "to": "hook_adapter",
+      "type": "directed",
+      "state": "committed",
+      "label": "verifies adapters",
+      "informationType": "payload fixtures"
+    }
+  ],
+  "groups": [
+    {
+      "id": "decision",
+      "label": "User-approved specification",
+      "color": "#7b5d24",
+      "nodes": [
+        "approval_invariant",
+        "constitution_contract"
+      ],
+      "edges": []
+    },
+    {
+      "id": "enforcement",
+      "label": "Provider-neutral enforcement",
+      "color": "#245f7c",
+      "nodes": [
+        "readiness_core",
+        "cli_gate",
+        "hook_adapter",
+        "agent_context"
+      ],
+      "edges": []
+    },
+    {
+      "id": "evidence",
+      "label": "Verification",
+      "color": "#3d6b4f",
+      "nodes": [
+        "readiness_tests"
+      ],
+      "edges": []
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+---
+title: "Feature Map"
+description: "An introductory map of implemented, designed, planned, and deliberately undefined Graph Harness capabilities."
+---
+
+::: {.page-hero .full-bleed}
+::: {.page-hero-inner}
+::: {.eyebrow}
+Inspectable product map
+:::
+
+# Start with the product, then open its design
+
+This page is not a release history. It is a user-facing map of what can be used
+now, what already has a design contract, what is planned, and what remains open
+for discussion. Every card links to the supporting graph document.
+:::
+:::
+
+::: {.status-legend}
+`Implemented`{.feature-status .status-implemented} Usable in the current app.
+
+`Designed`{.feature-status .status-designed} An inspectable graph contract exists, but it is not yet a shipped promise.
+
+`Planned`{.feature-status .status-planned} Intended work remains unrealized in its graph.
+
+`Undefined`{.feature-status .status-undefined} The boundary is deliberately open; no schema or behavior is implied.
+:::
+
+::: {.callout-note}
+Every **Open interactive graph** link launches a focused static viewer in a new
+tab. You can pan, zoom, inspect descriptions, follow public subgraphs, and keep
+local proposal notes. The demo does not contact an agent or modify project data.
+:::
+
+## Discover and enter a project
+
+::: {.definition-grid}
+::: {.application-card .feature-card}
+`Implemented`{.feature-status .status-implemented}
+
+### World atlas and Public River
+
+A dark graph-native discovery surface with modality filters, node cards,
+creator media, compact group navigation, and project entry points.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=new-objective-6){target="_blank" rel="noopener"}
+:::
+:::
+
+::: {.application-card .feature-card}
+`Implemented`{.feature-status .status-implemented}
+
+### Personal project World
+
+Projects currently opens a separate World containing one Mock Enterprise
+hyper-node. The surrounding ad-hoc space is not fabricated.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=world-projects){target="_blank" rel="noopener"}
+:::
+:::
+
+::: {.application-card .feature-card}
+`Implemented`{.feature-status .status-implemented}
+
+### Mock Enterprise system
+
+The project hyper-node descends into a grounded system map and its risk-scoring
+ML pipeline rather than flattening every component into the World.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=mock-enterprise-system){target="_blank" rel="noopener"}
+:::
+:::
+:::
+
+## Shape intent before code
+
+::: {.definition-grid}
+::: {.application-card .feature-card}
+`Implemented`{.feature-status .status-implemented}
+
+### Elastic and fixed graph elements
+
+Round bubbles preserve adaptable concepts. Fixed materials and polygonal
+contracts communicate information boundaries that agents must not silently
+change.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=node-material-finishes){target="_blank" rel="noopener"}
+:::
+:::
+
+::: {.application-card .feature-card}
+`Implemented`{.feature-status .status-implemented}
+
+### Inline notes and grounding
+
+Compact notes live beside nodes, can be edited in place, and expose the real
+files that ground the element.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=inline-node-notes){target="_blank" rel="noopener"}
+:::
+:::
+
+::: {.application-card .feature-card}
+`Designed`{.feature-status .status-designed}
+
+### Project relationship object
+
+A project is modeled as a stable identity related to assets, people, data
+sources, work, policies, and a Desk target—not as one ever-growing record.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=world-project-object){target="_blank" rel="noopener"}
+:::
+:::
+:::
+
+## Ground and verify implementation
+
+::: {.definition-grid}
+::: {.application-card .feature-card}
+`Implemented`{.feature-status .status-implemented}
+
+### Persistent Project Ground
+
+Generate a directory graph from the imported codebase. Folders, files,
+dependencies, ownership, and summaries remain connected to the actual project.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=project-ground-tab){target="_blank" rel="noopener"}
+:::
+:::
+
+::: {.application-card .feature-card}
+`Implemented`{.feature-status .status-implemented}
+
+### Readiness and no-touch gates
+
+Deterministic checks block unresolved conflicts, unapproved scope, ungrounded
+new files, and edits to fixed grounded contracts.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=spec-readiness-gate){target="_blank" rel="noopener"}
+:::
+:::
+
+::: {.application-card .feature-card}
+`Implemented`{.feature-status .status-implemented}
+
+### Test evidence on the graph
+
+Test events publish local pass, partial, or failure signals to nodes and edges,
+with aggregate rings on groups and contributor-owned Markdown evidence.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=test-completion-progress){target="_blank" rel="noopener"}
+:::
+:::
+:::
+
+## Agent and collaboration surfaces
+
+::: {.definition-grid}
+::: {.application-card .feature-card}
+`Implemented`{.feature-status .status-implemented}
+
+### Rendered agent responses
+
+Assistant replies render as safe Markdown while user messages remain literal,
+making structured plans and graph discussions readable inside the resizable chat.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=rendered-agent-markdown){target="_blank" rel="noopener"}
+:::
+:::
+
+::: {.application-card .feature-card}
+`Designed`{.feature-status .status-designed}
+
+### Shareable interactive feature card
+
+A portable card opens a read-only graph viewer with pan, zoom, selection, and
+cursor-near descriptions. A later authenticated proposal service can add a
+small agent chat that writes only to a reviewable proposal fork.
+
+::: {.graph-actions}
+[Open the design graph](graph.html?id=shareable-feature-card){target="_blank" rel="noopener"}
+:::
+:::
+
+::: {.application-card .feature-card}
+`Planned`{.feature-status .status-planned}
+
+### Human review routing for ML scores
+
+The risk pipeline is modeled, but the point at which a score must route to a
+person instead of being delivered automatically remains an unrealized node.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=mock-enterprise-ml-pipeline){target="_blank" rel="noopener"}
+:::
+:::
+
+::: {.application-card .feature-card}
+`Planned`{.feature-status .status-planned}
+
+### Team directory and personal concept views
+
+The team graph contains committed account, permission, activity, and storage
+concepts alongside unrealized team-directory, member-graph, and dashboard nodes.
+
+::: {.graph-actions}
+[Open interactive graph](graph.html?id=enterprise-team){target="_blank" rel="noopener"}
+:::
+:::
+:::
+
+## Deliberately undefined
+
+::: {.application-card .feature-card .undefined-card}
+`Undefined`{.feature-status .status-undefined}
+
+### Ad-hoc event satellites around a project
+
+The project World currently contains one project hyper-node. The identity,
+schema, lifecycle, and visual distribution of surrounding ad-hoc event nodes
+have not been defined. That absence is preserved so the next design conversation
+starts from user intent rather than an invented ontology.
+
+::: {.graph-actions}
+[Open the current project World](graph.html?id=world-projects){target="_blank" rel="noopener"}
+:::
+:::

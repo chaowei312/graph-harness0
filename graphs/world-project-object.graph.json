@@ -1,0 +1,247 @@
+{
+  "title": "World project relationship object",
+  "graphType": "governance",
+  "specVersion": 1,
+  "nodes": [
+    {
+      "id": "project-identity",
+      "label": "Project identity",
+      "x": 420,
+      "y": 170,
+      "state": "ghost",
+      "specType": "interface",
+      "note": "The project node is a stable aggregate identity, not a container for every related record.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "project-assets",
+      "label": "Assets",
+      "x": 90,
+      "y": 45,
+      "state": "ghost",
+      "specType": "interface",
+      "note": "Project-owned or project-used resources: code workspaces, repositories, documents, concept graphs, models, services, environments, and external artifacts.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "project-people",
+      "label": "People and teams",
+      "x": 90,
+      "y": 170,
+      "state": "ghost",
+      "specType": "interface",
+      "note": "People remain independent identities. Role, responsibility, allocation, and membership state belong to the project-person relation.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "project-data-sources",
+      "label": "Databases and data sources",
+      "x": 90,
+      "y": 295,
+      "state": "ghost",
+      "specType": "data-source",
+      "note": "Databases, datasets, APIs, object stores, and streams are typed source objects linked to projects. The graph stores discovery metadata and secret references, never credentials.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "project-work",
+      "label": "Work and outcomes",
+      "x": 750,
+      "y": 45,
+      "state": "ghost",
+      "specType": "interface",
+      "note": "Plans, milestones, tasks, deadlines, decisions, releases, and outcomes remain linked work objects instead of growing the project node schema.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "project-policies",
+      "label": "Policies and constraints",
+      "x": 750,
+      "y": 170,
+      "state": "ghost",
+      "specType": "policy",
+      "note": "Access, retention, review, quality, privacy, and fixed graph contracts are linked policies with their own version and authority.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "project-desk-target",
+      "label": "Desk target",
+      "x": 750,
+      "y": 295,
+      "state": "ghost",
+      "specType": "contract",
+      "note": "A small navigation descriptor identifies the project root, Project Ground graph, and optional preferred authored graph."
+    },
+    {
+      "id": "direct-project-navigation",
+      "label": "Direct Project → Desk navigation",
+      "x": 420,
+      "y": 405,
+      "state": "ghost",
+      "specType": "user-interface",
+      "note": "Primary click and Enter navigate immediately to the project's Desk. Space toggles query-scope selection without navigation; the context menu offers inspect and open-in-new-tab actions."
+    },
+    {
+      "id": "project-shape-tests",
+      "label": "Project shape and navigation tests",
+      "x": 420,
+      "y": 560,
+      "state": "ghost",
+      "specType": "test-scope",
+      "note": "Tests derive from relation cardinality, privacy, target isolation, and accessible activation boundaries."
+    }
+  ],
+  "edges": [
+    {
+      "id": "project-relates-assets",
+      "from": "project-identity",
+      "to": "project-assets",
+      "type": "directed",
+      "state": "ghost",
+      "label": "owns / uses / produces / references",
+      "informationType": "Typed project-asset relation with role, provenance, visibility, and lifecycle"
+    },
+    {
+      "id": "project-relates-people",
+      "from": "project-identity",
+      "to": "project-people",
+      "type": "directed",
+      "state": "ghost",
+      "label": "involves",
+      "informationType": "Project-person membership with role, responsibility, allocation, and effective dates"
+    },
+    {
+      "id": "project-relates-data",
+      "from": "project-identity",
+      "to": "project-data-sources",
+      "type": "directed",
+      "state": "ghost",
+      "label": "uses / produces",
+      "informationType": "Project-data-source relation with purpose, access mode, schema version, and policy reference"
+    },
+    {
+      "id": "project-relates-work",
+      "from": "project-identity",
+      "to": "project-work",
+      "type": "directed",
+      "state": "ghost",
+      "label": "tracks",
+      "informationType": "Project-work relation with lifecycle, milestone role, provenance, and outcome state"
+    },
+    {
+      "id": "project-governed-by",
+      "from": "project-identity",
+      "to": "project-policies",
+      "type": "directed",
+      "state": "ghost",
+      "label": "governed by",
+      "informationType": "Versioned policy reference with authority, scope, priority, and effective dates"
+    },
+    {
+      "id": "project-opens-target",
+      "from": "project-identity",
+      "to": "project-desk-target",
+      "type": "directed",
+      "state": "ghost",
+      "label": "opens",
+      "informationType": "Project-root-bound Desk target descriptor"
+    },
+    {
+      "id": "target-drives-navigation",
+      "from": "project-desk-target",
+      "to": "direct-project-navigation",
+      "type": "directed",
+      "state": "ghost",
+      "label": "resolves exact Desk",
+      "informationType": "Validated project ID, root, ground graph ID, preferred graph ID, and fallback result"
+    },
+    {
+      "id": "navigation-drives-tests",
+      "from": "direct-project-navigation",
+      "to": "project-shape-tests",
+      "type": "directed",
+      "state": "ghost",
+      "label": "defines activation checks",
+      "informationType": "Pointer, keyboard, history restoration, target isolation, and latency assertions"
+    }
+  ],
+  "groups": [
+    {
+      "id": "project-relationship-model",
+      "label": "Open typed project model",
+      "color": "#49b98a",
+      "nodes": [
+        "project-identity",
+        "project-assets",
+        "project-people",
+        "project-data-sources",
+        "project-work",
+        "project-policies"
+      ],
+      "edges": [
+        "project-relates-assets",
+        "project-relates-people",
+        "project-relates-data",
+        "project-relates-work",
+        "project-governed-by"
+      ]
+    },
+    {
+      "id": "project-entry-contract",
+      "label": "World-to-Desk entry contract",
+      "color": "#56b6d9",
+      "nodes": [
+        "project-desk-target",
+        "direct-project-navigation",
+        "project-shape-tests"
+      ],
+      "edges": [
+        "project-opens-target",
+        "target-drives-navigation",
+        "navigation-drives-tests"
+      ]
+    }
+  ]
+}

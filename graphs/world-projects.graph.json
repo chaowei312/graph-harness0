@@ -1,0 +1,20 @@
+{
+  "title": "Personal projects",
+  "graphType": "graph",
+  "specVersion": 1,
+  "nodes": [
+    {
+      "id": "mock-enterprise-project",
+      "label": "Mock Enterprise",
+      "x": 520,
+      "y": 340,
+      "state": "committed",
+      "mediaType": "project",
+      "note": "The only current project. This hyper-node descends into the existing Mock Enterprise system graph. Ad-hoc event nodes around it are deliberately not defined yet.",
+      "subgraph": "mock-enterprise-system",
+      "dominantModality": "workflow"
+    }
+  ],
+  "edges": [],
+  "groups": []
+}

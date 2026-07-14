@@ -1,0 +1,83 @@
+---
+title: "Current Demo"
+description: "A direct walkthrough of the implemented World, project hyper-node, system graph, grounding, and test evidence."
+---
+
+::: {.page-hero .full-bleed}
+::: {.page-hero-inner}
+::: {.eyebrow}
+Runnable product path
+:::
+
+# Follow one requirement from World to grounded code
+
+The demo uses the bundled Mock Enterprise project to show navigation,
+hyper-node drill-down, graph refinement, file grounding, and verification.
+
+::: {.hero-actions}
+[Open the World design graph](graph.html?id=new-objective-6){.primary-action target="_blank" rel="noopener"}
+[Read the design rules](model.qmd){.secondary-action}
+:::
+:::
+:::
+
+## Run Graph Harness locally
+
+```bash
+npm ci
+npm start
+```
+
+The server binds to `127.0.0.1` and prints the active URL. Node.js 22 or newer
+is required.
+
+## Walkthrough
+
+1. Open the World view.
+2. Expand the rectangular person card in the top-left corner.
+3. Confirm the Projects block reports **1**.
+4. Select **Open**. The app activates the `world-projects` World surface rather
+   than opening the desktop IDE.
+5. Inspect the only visible object: the **Mock Enterprise** project bubble.
+6. Use its hyper-node badge to descend into `mock-enterprise-system`.
+7. Select a system node to inspect its note, specification type, grounded files,
+   and child graph where available.
+8. Open Project Ground to compare the authored system model with the generated
+   directory graph.
+9. Enable the Tests lens to see file-mapped local evidence and whole-graph
+   integration evidence.
+
+::: {.statement}
+The empty space around the project node is intentional. No ad-hoc event nodes
+or spectral layout contract has been defined yet.
+:::
+
+## CLI checks
+
+The CLI uses the same graph files as the browser:
+
+```bash
+node cli.mjs show world-projects
+node cli.mjs show mock-enterprise-system
+node cli.mjs readiness project-ground-tab
+node cli.mjs testprogress show
+```
+
+## Development verification
+
+```bash
+npm run typecheck
+npm test
+```
+
+The test command performs a clean Node and browser TypeScript build, bundles the
+editor, and executes the compiled Node, browser-module, and Mock Enterprise
+tests.
+
+## Published introduction
+
+This standalone repository contains only the Quarto introduction, sanitized
+public graph packages, and the exact compiled Graph Harness node-material
+runtime required to display them. GitHub Actions renders `_site` and publishes
+it to GitHub Pages. The interactive examples are static and keep discussion
+drafts in the visitor's browser; they do not call an agent service.

@@ -1,0 +1,299 @@
+#svg{
+  --nm-bubble-core:rgba(226,242,255,.36);
+  --nm-bubble-falloff:rgba(100,166,221,.14);
+  --nm-bubble-edge:rgba(19,48,74,0);
+  --nm-bubble-rim:rgba(197,226,250,.34);
+  --nm-bubble-shell:rgba(2,10,18,.42);
+  --nm-stone-light-a:#2b4051;
+  --nm-stone-light-b:#172938;
+  --nm-stone-mid-a:#1a2a36;
+  --nm-stone-mid-b:#0d1923;
+  --nm-stone-dark-a:#111c25;
+  --nm-stone-dark-b:#050b11;
+  --nm-stone-grain:rgba(205,222,232,.14);
+  --nm-stone-grain-dot:rgba(2,7,12,.34);
+  --nm-stone-bevel:#30485b;
+  --nm-stone-core:#07111a;
+}
+
+.nodeMaterialBubbleLightCore{stop-color:var(--nm-bubble-core)}
+.nodeMaterialBubbleLightFalloff{stop-color:var(--nm-bubble-falloff)}
+.nodeMaterialBubbleLightEdge{stop-color:var(--nm-bubble-edge)}
+.nodeMaterialStoneLightA{stop-color:var(--nm-stone-light-a)}
+.nodeMaterialStoneLightB{stop-color:var(--nm-stone-light-b)}
+.nodeMaterialStoneMidA{stop-color:var(--nm-stone-mid-a)}
+.nodeMaterialStoneMidB{stop-color:var(--nm-stone-mid-b)}
+.nodeMaterialStoneDarkA{stop-color:var(--nm-stone-dark-a)}
+.nodeMaterialStoneDarkB{stop-color:var(--nm-stone-dark-b)}
+.nodeMaterialGrainLine{fill:none;stroke:var(--nm-stone-grain);stroke-width:.55}
+.nodeMaterialGrainDot{fill:var(--nm-stone-grain-dot)}
+
+.nodeMaterialBubble.conceptDotNode,
+.nodeMaterialBubble.mediaNode{
+  filter:drop-shadow(0 1px 4px rgba(0,2,8,.52));
+}
+
+.nodeMaterialBubble.conceptDotNode{
+  --nm-concept-scale:.72;
+}
+
+.nodeMaterialBubble.conceptDotNode.hasNodeSign{
+  --nm-concept-scale:.72;
+}
+
+.nodeMaterialBubble.conceptDotNode>.conceptDotBall,
+.nodeMaterialBubble.conceptDotNode>.conceptDotTexture,
+.nodeMaterialBubble.conceptDotNode>.nodeMaterialBubbleGlow,
+.nodeMaterialBubble.conceptDotNode>.nodeMaterialFileLights,
+.nodeMaterialBubble.conceptDotNode>.nodeMaterialBubbleInnerRim,
+.nodeMaterialBubble.conceptDotNode>.conceptDotGloss,
+.nodeMaterialBubble.conceptDotNode>.conceptDotGhostRing{
+  transform-box:fill-box;
+  transform-origin:center;
+  scale:var(--nm-concept-scale);
+}
+
+.nodeMaterialBubble .conceptDotBall,
+.nodeMaterialBubble .mediaDisk{
+  opacity:.32;
+  filter:saturate(.72) brightness(.78) contrast(1.04);
+}
+
+.nodeMaterialBubble .conceptDotShell{
+  fill:none!important;
+  stroke:rgba(229,238,246,.68)!important;
+  stroke-width:.55!important;
+  filter:none;
+}
+
+.nodeMaterialBubble .conceptDotBall,
+.nodeMaterialBubble .mediaDisk{
+  stroke:rgba(119,138,155,.22)!important;
+  stroke-width:.45;
+}
+
+.nodeMaterialBubble .conceptDotTexture{
+  opacity:0;
+}
+
+.nodeMaterialBubbleGlow{
+  fill:url(#node-material-bubble-light);
+  opacity:.4;
+  filter:url(#node-material-inner-blur);
+  mix-blend-mode:screen;
+  pointer-events:none;
+}
+
+.nodeMaterialBubbleInnerRim{
+  fill:none;
+  stroke:rgba(130,148,164,.2);
+  stroke-width:.45;
+  opacity:.42;
+  pointer-events:none;
+}
+
+.nodeMaterialBubble .mediaBeadShell,
+.nodeMaterialBubble .mediaTickRing{
+  stroke:rgba(108,126,143,.28)!important;
+  filter:none!important;
+}
+
+.nodeMaterialBubble .mediaOrbit{
+  stroke:rgba(229,238,246,.68)!important;
+  stroke-width:.55!important;
+  filter:none!important;
+}
+
+.nodeMaterialBubble.mediaNode.specialBead{
+  filter:drop-shadow(0 2px 5px rgba(0,2,8,.58));
+}
+
+.nodeMaterialBubble .conceptDotPlanHalo,
+.nodeMaterialBubble .conceptDotSelectRing,
+.nodeMaterialBubble .mediaPlanHalo,
+.nodeMaterialBubble .mediaSelectHalo{
+  fill:none!important;
+  stroke:#f0c44f!important;
+  stroke-width:.65!important;
+  stroke-dasharray:none!important;
+  opacity:.9!important;
+  filter:none!important;
+}
+
+#world .nodeMaterialBubble.conceptDotNode.nhl circle,
+#world .nodeMaterialBubble.mediaNode.nhl circle{
+  stroke:none!important;
+  stroke-width:0!important;
+}
+
+#world .nodeMaterialBubble.conceptDotNode.nhl .conceptDotShell{
+  stroke:rgba(229,238,246,.68)!important;
+  stroke-width:.55!important;
+}
+
+#world .nodeMaterialBubble.conceptDotNode.nhl .conceptDotBall,
+#world .nodeMaterialBubble.mediaNode.nhl .mediaDisk,
+#world .nodeMaterialBubble.conceptDotNode.nhl .nodeMaterialBubbleInnerRim,
+#world .nodeMaterialBubble.mediaNode.nhl .nodeMaterialBubbleInnerRim{
+  stroke:rgba(119,138,155,.22)!important;
+  stroke-width:.45!important;
+}
+
+#world .nodeMaterialBubble.mediaNode.nhl .mediaBeadShell,
+#world .nodeMaterialBubble.mediaNode.nhl .mediaTickRing,
+#world .nodeMaterialBubble.conceptDotNode.nhl .conceptDotGhostRing{
+  stroke:rgba(108,126,143,.28)!important;
+  stroke-width:.55!important;
+}
+
+#world .nodeMaterialBubble.mediaNode.nhl .mediaOrbit{
+  stroke:rgba(229,238,246,.68)!important;
+  stroke-width:.55!important;
+}
+
+#world .nodeMaterialBubble.conceptDotNode.nhl .conceptDotPlanHalo,
+#world .nodeMaterialBubble.conceptDotNode.nhl .conceptDotSelectRing,
+#world .nodeMaterialBubble.mediaNode.nhl .mediaPlanHalo,
+#world .nodeMaterialBubble.mediaNode.nhl .mediaSelectHalo{
+  stroke:#f0c44f!important;
+  stroke-width:.65!important;
+}
+
+.nodeMaterialBubble>.nodeHoverRing{
+  opacity:0;
+  pointer-events:none;
+  filter:none;
+}
+
+#world .nodeMaterialBubble.conceptDotNode.node-hovered>.nodeHoverRing,
+#world .nodeMaterialBubble.mediaNode.node-hovered>.nodeHoverRing{
+  stroke:#f0c44f!important;
+  stroke-width:.65!important;
+  opacity:.9!important;
+  filter:none!important;
+}
+
+.nodeMaterialSign{
+  color:var(--nm-sign-color,#dcecff);
+  pointer-events:none;
+}
+
+.nodeMaterialSignUse{
+  opacity:.94;
+  filter:none;
+}
+
+.nodeMaterialBubble.hasNodeSign{
+  filter:none;
+}
+
+.nodeMaterialBubble.hasNodeSign .conceptDotBall,
+.nodeMaterialBubble.hasNodeSign .mediaDisk,
+.nodeMaterialBubble.hasNodeSign .nodeMaterialBubbleGlow,
+.nodeMaterialBubble.hasNodeSign .conceptDotGloss,
+.nodeMaterialBubble.hasNodeSign .mediaBeadGloss{
+  filter:none;
+}
+
+.nodeMaterialBubble.hasNodeSign .nodeMaterialBubbleGlow{opacity:.22}
+.nodeMaterialBubble.hasNodeSign .mediaGlyph{opacity:0}
+
+.nodeMaterialFileLights{pointer-events:none}
+.nodeMaterialFileLightHalo,
+.nodeMaterialFileLightCore{fill:var(--nm-file-light)}
+.nodeMaterialFileLightHalo{
+  opacity:.42;
+  filter:url(#node-material-inner-blur);
+  mix-blend-mode:screen;
+}
+.nodeMaterialFileLightCore{
+  opacity:.84;
+  filter:drop-shadow(0 0 1.5px var(--nm-file-light));
+}
+
+.nodeMaterialBubble .conceptDotGloss,
+.nodeMaterialBubble .mediaBeadGloss{
+  opacity:.08;
+  filter:blur(.9px);
+}
+
+.nodeMaterialBubble.conceptDotNode.is-selected{
+  filter:drop-shadow(0 1px 4px rgba(0,2,8,.52));
+}
+
+.nodeMaterialBubble.is-ghost .conceptDotBall,
+.nodeMaterialBubble.is-ghost .mediaDisk{
+  filter:grayscale(.72) brightness(.5);
+}
+
+.nodeMaterialStone.fixedContractNode{
+  filter:drop-shadow(0 5px 9px rgba(0,2,8,.58)) drop-shadow(0 0 2px rgba(79,139,187,.12));
+}
+
+.nodeMaterialStone .fixedContractShell{
+  fill:var(--nm-stone-dark-b)!important;
+  stroke:var(--nm-stone-bevel)!important;
+  stroke-width:2.35;
+  filter:drop-shadow(0 2px 1px rgba(0,0,0,.72)) drop-shadow(0 -1px 1px rgba(182,210,229,.13));
+}
+
+.nodeMaterialStone .fixedContractFace{
+  fill:var(--nm-stone-mid-b)!important;
+  stroke:rgba(197,218,232,.24)!important;
+  stroke-width:1.15;
+  filter:none;
+}
+
+.nodeMaterialStoneFacets{pointer-events:none;opacity:.94}
+.nodeMaterialStoneFacet{stroke:rgba(209,225,235,.07);stroke-width:.55}
+.nodeMaterialStoneFacet0{fill:url(#node-material-stone-light)}
+.nodeMaterialStoneFacet1{fill:url(#node-material-stone-mid)}
+.nodeMaterialStoneFacet2{fill:url(#node-material-stone-dark)}
+.nodeMaterialStoneTexture{fill:url(#node-material-stone-grain);opacity:.72;mix-blend-mode:soft-light}
+
+.nodeMaterialStone .fixedContractSpoke{
+  stroke:rgba(222,233,239,.2);
+  stroke-width:.7;
+}
+
+.nodeMaterialStone .fixedContractCore{
+  fill:var(--nm-stone-core)!important;
+  stroke:rgba(211,226,237,.36)!important;
+  stroke-width:1.15;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.7));
+}
+
+body[data-ui-theme="amber"] #svg,
+body[data-ui-theme="dune"] #svg{
+  --nm-bubble-core:rgba(255,238,194,.34);
+  --nm-bubble-falloff:rgba(217,149,24,.14);
+  --nm-bubble-edge:rgba(75,46,6,0);
+  --nm-bubble-rim:rgba(249,218,155,.34);
+  --nm-bubble-shell:rgba(26,17,4,.42);
+  --nm-stone-light-a:#574328;
+  --nm-stone-light-b:#342817;
+  --nm-stone-mid-a:#35291a;
+  --nm-stone-mid-b:#1f180f;
+  --nm-stone-dark-a:#241a0e;
+  --nm-stone-dark-b:#0d0905;
+  --nm-stone-grain:rgba(246,214,154,.14);
+  --nm-stone-grain-dot:rgba(17,10,4,.4);
+  --nm-stone-bevel:#806133;
+  --nm-stone-core:#171008;
+}
+
+body[data-ui-theme="amber"] .nodeMaterialStone .fixedContractFace,
+body[data-ui-theme="dune"] .nodeMaterialStone .fixedContractFace{
+  fill:var(--nm-stone-mid-b)!important;
+  stroke:rgba(238,203,137,.22)!important;
+}
+
+body[data-ui-theme="amber"] .nodeMaterialStone .fixedContractCore,
+body[data-ui-theme="dune"] .nodeMaterialStone .fixedContractCore{
+  fill:var(--nm-stone-core)!important;
+  stroke:rgba(238,203,137,.34)!important;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .nodeMaterialBubbleGlow{filter:none}
+}

@@ -1,0 +1,85 @@
+{
+  "title": "Rendered Markdown agent responses",
+  "graphType": "graph",
+  "specVersion": 1,
+  "nodes": [
+    {
+      "id": "safe-markdown-boundary",
+      "label": "Sanitized Markdown boundary",
+      "x": 80,
+      "y": 120,
+      "state": "committed",
+      "specType": "module",
+      "note": "Convert assistant-authored Markdown into escaped HTML using the shared lightweight renderer, with an explicit allow-list for link protocols.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "assistant-response-rendering",
+      "label": "Rendered assistant response surface",
+      "x": 390,
+      "y": 120,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "Assistant messages stream as stable plain text, render once when complete, and reload from chat history with the same typography. User messages remain literal text.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "rendered-response-verification",
+      "label": "Rendered response verification",
+      "x": 700,
+      "y": 120,
+      "state": "committed",
+      "specType": "test-scope",
+      "note": "Verify sanitization and response transformation, then render a representative agent message in the live chat rail.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "raw-response-to-rendered-message",
+      "from": "safe-markdown-boundary",
+      "to": "assistant-response-rendering",
+      "type": "directed",
+      "state": "committed",
+      "label": "renders completed response",
+      "informationType": "escaped semantic HTML derived from raw agent Markdown"
+    }
+  ],
+  "groups": [
+    {
+      "id": "agent-response-presentation",
+      "label": "Agent response presentation",
+      "color": "#4da3ff",
+      "nodes": [
+        "safe-markdown-boundary",
+        "assistant-response-rendering",
+        "rendered-response-verification"
+      ],
+      "edges": [
+        "raw-response-to-rendered-message"
+      ],
+      "note": "A safe presentation layer over stored provider text; it does not change provider protocols or conversation history semantics."
+    }
+  ]
+}

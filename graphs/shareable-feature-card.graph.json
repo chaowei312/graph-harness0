@@ -1,0 +1,140 @@
+{
+  "title": "Shareable interactive feature card",
+  "graphType": "product-design",
+  "specVersion": 1,
+  "nodes": [
+    {
+      "id": "feature-card",
+      "label": "Shareable feature card",
+      "x": 120,
+      "y": 120,
+      "state": "ghost",
+      "specType": "user-interface",
+      "note": "A compact card carries the feature title, maturity state, preview image, author/provenance, and a stable URL suitable for messaging, documents, and social platforms."
+    },
+    {
+      "id": "static-graph-package",
+      "label": "Published graph package",
+      "x": 350,
+      "y": 60,
+      "state": "ghost",
+      "specType": "module",
+      "note": "The Pages build copies a selected graph JSON document and its safe public media into a versioned, immutable package. Secrets, local paths, private notes, and hidden graph elements are excluded."
+    },
+    {
+      "id": "public-graph-viewer",
+      "label": "Interactive public graph viewer",
+      "x": 350,
+      "y": 200,
+      "state": "ghost",
+      "specType": "user-interface",
+      "note": "A static route such as /graph.html?id=<graph-id>&v=<version> loads a published package and supports pan, zoom, selection, hyper-node navigation, and cursor-near descriptions without requiring a server session.",
+      "subgraph": "proposal-view-demo"
+    },
+    {
+      "id": "proposal-chat",
+      "label": "Feature proposal chat",
+      "x": 610,
+      "y": 200,
+      "state": "ghost",
+      "specType": "user-interface",
+      "note": "An optional compact chat discusses the visible graph with an agent. It proposes graph mutations against a fork and shows a diff; it never edits the canonical graph directly."
+    },
+    {
+      "id": "proposal-service",
+      "label": "Authenticated proposal service",
+      "x": 860,
+      "y": 120,
+      "state": "ghost",
+      "specType": "endpoint",
+      "note": "A hosted Graph Harness service owns agent invocation, authentication, rate limits, proposal persistence, abuse controls, and canonical-owner review. This cannot run on static GitHub Pages."
+    },
+    {
+      "id": "proposal-fork",
+      "label": "Proposal fork and owner review",
+      "x": 860,
+      "y": 280,
+      "state": "ghost",
+      "specType": "contract",
+      "note": "A proposal is a separate versioned graph branch. Owners can compare, discuss, accept selected changes, or reject it without giving visitors direct write access."
+    }
+  ],
+  "edges": [
+    {
+      "id": "card-opens-viewer",
+      "from": "feature-card",
+      "to": "public-graph-viewer",
+      "type": "directed",
+      "state": "ghost",
+      "label": "opens stable graph URL",
+      "informationType": "Graph identifier, published version, and optional focused element"
+    },
+    {
+      "id": "package-feeds-viewer",
+      "from": "static-graph-package",
+      "to": "public-graph-viewer",
+      "type": "directed",
+      "state": "ghost",
+      "label": "loads redacted graph",
+      "informationType": "Versioned public graph JSON and safe media references"
+    },
+    {
+      "id": "viewer-scopes-chat",
+      "from": "public-graph-viewer",
+      "to": "proposal-chat",
+      "type": "directed",
+      "state": "ghost",
+      "label": "supplies visible proposal context",
+      "informationType": "Public graph snapshot, selected elements, and user prompt"
+    },
+    {
+      "id": "chat-calls-service",
+      "from": "proposal-chat",
+      "to": "proposal-service",
+      "type": "directed",
+      "state": "ghost",
+      "label": "requests bounded graph proposal",
+      "informationType": "Authenticated conversation, source graph version, and proposed mutation request"
+    },
+    {
+      "id": "service-writes-fork",
+      "from": "proposal-service",
+      "to": "proposal-fork",
+      "type": "directed",
+      "state": "ghost",
+      "label": "persists reviewable proposal",
+      "informationType": "Versioned graph patch, provenance, author identity, and review status"
+    }
+  ],
+  "groups": [
+    {
+      "id": "static-share-layer",
+      "label": "Static public sharing",
+      "color": "#315f9f",
+      "nodes": [
+        "feature-card",
+        "static-graph-package",
+        "public-graph-viewer"
+      ],
+      "edges": [
+        "card-opens-viewer",
+        "package-feeds-viewer"
+      ]
+    },
+    {
+      "id": "proposal-layer",
+      "label": "Authenticated proposal workflow",
+      "color": "#8a5a00",
+      "nodes": [
+        "proposal-chat",
+        "proposal-service",
+        "proposal-fork"
+      ],
+      "edges": [
+        "viewer-scopes-chat",
+        "chat-calls-service",
+        "service-writes-fork"
+      ]
+    }
+  ]
+}

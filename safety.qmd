@@ -1,0 +1,103 @@
+---
+title: "Safety and Trust Boundaries"
+description: "Current access, fixed-contract, file, and agent safety rules."
+---
+
+::: {.page-hero .full-bleed}
+::: {.page-hero-inner}
+::: {.eyebrow}
+Enforced boundaries
+:::
+
+# Safety is visible in the graph and deterministic in the runtime
+
+Permissions, immutable contracts, path containment, and test evidence are
+represented explicitly. Agents do not infer authority from conversational tone.
+:::
+:::
+
+## File visibility
+
+::: {.access-ladder}
+::: {.access-row}
+::: {.access-label}
+**Visible**
+:::
+::: {.access-track}
+Full content and permitted edit actions inside the user's assigned scope.
+:::
+:::
+
+::: {.access-row}
+::: {.access-label}
+**Locked**
+:::
+::: {.access-track}
+Dependency identity remains visible so the graph stays coherent, but file
+content and edit actions are unavailable.
+:::
+:::
+
+::: {.access-row}
+::: {.access-label}
+**Hidden**
+:::
+::: {.access-track}
+Unreferenced out-of-scope files are not disclosed or rendered.
+:::
+:::
+:::
+
+## Fixed contracts are no-touch boundaries
+
+A polygon with `constraint: "fixed"` preserves its natural-language inputs,
+outputs, and invariant facets. Files grounded to that contract cannot be edited
+until the user explicitly returns the element to an elastic state. Protection
+is narrow: only the files and clauses intentionally grounded to the contract
+are frozen.
+
+## Runtime protections
+
+::: {.rule-grid}
+::: {.rule-card}
+### Project-root containment
+
+File APIs normalize paths and reject traversal outside approved project roots.
+:::
+
+::: {.rule-card}
+### Local secrets
+
+Credentials, user data, private conversations, and imported paths stay outside
+public graph documents and version control.
+:::
+
+::: {.rule-card}
+### Optimistic concurrency
+
+Graph and file saves carry versions. A stale write receives a conflict instead
+of silently replacing newer work.
+:::
+
+::: {.rule-card}
+### Bounded agent authority
+
+Hooks block unapproved scope, conflicting specs, unresolved questions, fixed
+grounding, and ungrounded new implementation files.
+:::
+:::
+
+## Team deployment
+
+The standard model is an internal team server. Admins control identities and
+permissions; leads manage assigned work zones; members operate within scoped
+directories; viewers receive read-only access. Contributor progress documents
+remain attributable to their registered identity and must not disclose locked
+or hidden content.
+
+## Evidence, not confidence language
+
+Committed graph state means a design decision was made. Test color means a
+specific check ran. These are independent signals: a solid node without test
+evidence is still a visible credibility gap, and a passing test does not approve
+an unresolved contract.

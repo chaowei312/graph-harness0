@@ -1,0 +1,140 @@
+{
+  "title": "Proposal graph presentation demo",
+  "graphType": "product-demo",
+  "specVersion": 1,
+  "nodes": [
+    {
+      "id": "proposal-mode-router",
+      "label": "Proposal view route mode",
+      "x": 100,
+      "y": 100,
+      "state": "committed",
+      "specType": "module",
+      "note": "The proposal=1 query activates the presentation shell. The shareable-feature-card demo activates it by default unless proposal=0 is supplied, preserving an escape hatch to the normal editor.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "proposal-graph-shell",
+      "label": "Graph-only presentation shell",
+      "x": 340,
+      "y": 70,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "Proposal mode removes the rail, tabs, title, toolbar, status, inspector, World controls, legends, and other application chrome. The graph uses the remaining viewport above the bottom composer and retains pan, zoom, node interaction, and hover descriptions.",
+      "grounding": {
+        "key": "html",
+        "label": "HTML",
+        "color": "#fb7185",
+        "inner": "#ffb1bc",
+        "outer": "#55111d",
+        "extension": "html"
+      }
+    },
+    {
+      "id": "proposal-chat-bar",
+      "label": "Minimal proposal composer",
+      "x": 340,
+      "y": 210,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "The bottom composer exposes a one-line prompt and one visible action, Send. Provider, attachment, voice, bridge, branch, and new-thread controls are hidden in this demo.",
+      "grounding": {
+        "key": "html",
+        "label": "HTML",
+        "color": "#fb7185",
+        "inner": "#ffb1bc",
+        "outer": "#55111d",
+        "extension": "html"
+      }
+    },
+    {
+      "id": "proposal-history-overlay",
+      "label": "Full-page conversation history",
+      "x": 600,
+      "y": 210,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "A small edge handle opens the conversation over the whole page. Messages read from top to bottom, the composer moves to the bottom, and Escape or the collapse control returns to the graph.",
+      "grounding": {
+        "key": "html",
+        "label": "HTML",
+        "color": "#fb7185",
+        "inner": "#ffb1bc",
+        "outer": "#55111d",
+        "extension": "html"
+      }
+    },
+    {
+      "id": "proposal-view-tests",
+      "label": "Proposal mode interaction tests",
+      "x": 860,
+      "y": 140,
+      "state": "committed",
+      "specType": "test-scope",
+      "note": "Focused tests cover route activation, explicit opt-out, and chat expansion state transitions; live browser verification covers the rendered shell and keyboard behavior.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "mode-activates-shell",
+      "from": "proposal-mode-router",
+      "to": "proposal-graph-shell",
+      "type": "directed",
+      "state": "committed",
+      "label": "activates presentation layout",
+      "informationType": "Proposal-mode boolean and current graph identifier"
+    },
+    {
+      "id": "bar-expands-history",
+      "from": "proposal-chat-bar",
+      "to": "proposal-history-overlay",
+      "type": "directed",
+      "state": "committed",
+      "label": "opens conversation history",
+      "informationType": "Expand, collapse, send, and Escape interaction state"
+    },
+    {
+      "id": "contract-drives-tests",
+      "from": "proposal-history-overlay",
+      "to": "proposal-view-tests",
+      "type": "directed",
+      "state": "committed",
+      "label": "defines interaction evidence",
+      "informationType": "Route cases, state transitions, visible controls, and browser console state"
+    }
+  ],
+  "groups": [
+    {
+      "id": "proposal-demo-surface",
+      "label": "Member-cleared proposal demo",
+      "color": "#315f9f",
+      "nodes": [
+        "proposal-mode-router",
+        "proposal-graph-shell",
+        "proposal-chat-bar",
+        "proposal-history-overlay",
+        "proposal-view-tests"
+      ],
+      "edges": [
+        "mode-activates-shell",
+        "bar-expands-history",
+        "contract-drives-tests"
+      ]
+    }
+  ]
+}

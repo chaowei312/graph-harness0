@@ -1,0 +1,123 @@
+---
+title: "Design Specifications"
+description: "The canonical public specification for graph elements, contracts, grounding, and build readiness."
+---
+
+::: {.page-hero .full-bleed}
+::: {.page-hero-inner}
+::: {.eyebrow}
+Core graph language
+:::
+
+# A graph is an editable specification interface
+
+Every element has stable identity, human-readable meaning, visual state, and
+optional links to code, tests, policy, people, or a child graph. The graph is
+both a design surface for users and a structured context surface for agents.
+:::
+:::
+
+## Element vocabulary
+
+| Element | Visual form | Meaning |
+|---|---|---|
+| Elastic concept | Small round node | A negotiable idea the user and agent may refine. |
+| Grounded descriptive node | Small colored dot | A flexible concept linked to files; color reflects file type such as JSON, Python, or Java. |
+| Media or domain object | Textured bubble with an icon | A larger World object such as a project, dataset, service, creator, or content item. |
+| Fixed contract | Polygon | User-declared ground truth. Its clauses cannot change while fixed. |
+| Hyper-node | Node with a subgraph badge | One object that descends into a detailed child graph without flattening that detail into the parent view. |
+| Typed edge | Directed, undirected, bidirected, or self-loop | Information flow or relation between stable elements. |
+
+## Elastic and fixed are user-controlled states
+
+Round nodes preserve design freedom. A user can convert a well-defined function,
+API boundary, policy, or information gate into a polygon when its contract is
+ready to freeze. The same element can return to an elastic form when adaptation
+is desired.
+
+For a fixed polygon:
+
+- a projecting electrode marks an accepted input;
+- a reinforced angle marks an output;
+- an etched corner anchor marks an invariant facet;
+- the number of angles follows the number of meaningful contract clauses, not
+  a decorative shape choice.
+
+A one-input/one-output stateless transformation may be represented as a fixed
+edge. It remains a node when it owns identity, policy, lifecycle, versioning,
+deployment, or an independent test surface.
+
+## Progressive commitment
+
+```{mermaid}
+stateDiagram-v2
+  [*] --> Draft
+  Draft: mostly elastic concepts
+  Draft --> Review: interfaces and questions visible
+  Review --> Draft: material design changes
+  Review --> Approved: user accepts spec version and build scope
+  Approved --> Review: approved contract changes
+  Approved --> Implemented: grounded files and passing evidence
+```
+
+An approved gated graph records a numbered specification version, the approving
+identity, an explicit build scope, and no unresolved questions. Every element in
+that scope must be committed, typed, grounded, and equipped with acceptance
+checks before implementation begins.
+
+## Grounding: many graph views, one implementation
+
+A file can be constrained by several graph elements at once: product intent,
+architecture, security, testing, and management policy may all overlap the same
+artifact. Grounding is therefore many-to-many rather than a one-file/one-node
+tree.
+
+```{mermaid}
+flowchart TB
+  P["Product intent"] --> F["src/session.ts"]
+  A["Architecture boundary"] --> F
+  S["Security contract"] --> F
+  F --> T["session tests"]
+  T --> L["graph test lens"]
+```
+
+The open-cover report measures whether the project files are accounted for by
+the design graph. The affected-file check performs the inverse lookup after an
+edit.
+
+## Hyper-node rule
+
+A hyper-node is a stable parent object with a `subgraph` reference. The parent
+view shows identity and the drill-down affordance; the child graph owns internal
+topology.
+
+```json
+{
+  "id": "mock-enterprise-project",
+  "kind": "media",
+  "mediaType": "project",
+  "label": "Mock Enterprise",
+  "state": "committed",
+  "subgraph": "mock-enterprise-system"
+}
+```
+
+The current Projects World intentionally contains only this node. The existence
+of a project hyper-node does not define the schema or placement of ad-hoc event
+nodes around it.
+
+## Deterministic enforcement
+
+The same readiness result applies to every model provider, CLI caller, hook,
+and human workflow. An edit is blocked when:
+
+- the affected gated graph is not approved for the current specification;
+- the element sits outside the approved build scope;
+- material questions remain unresolved;
+- visible graph specifications conflict;
+- a fixed grounded element would be changed; or
+- a new implementation file has no approved grounding.
+
+This makes the graph a provider-neutral contract rather than a suggestion in a
+model-specific prompt.
+

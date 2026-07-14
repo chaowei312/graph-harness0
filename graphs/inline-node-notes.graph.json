@@ -1,0 +1,297 @@
+{
+  "title": "Inline node notes",
+  "graphType": "graph",
+  "specVersion": 4,
+  "nodes": [
+    {
+      "id": "node_note_contract",
+      "label": "Direct graph-element inspection interaction",
+      "x": 120,
+      "y": 160,
+      "state": "committed",
+      "specType": "contract",
+      "note": "Provides lightweight descriptions for every authored node and edge on hover, while reserving the persistent right panel for deliberate node inspection.",
+      "constraint": "elastic",
+      "contract": {
+        "inputs": [
+          {
+            "id": "node_pointer_or_click",
+            "type": "graph-element pointer hover or node click",
+            "label": "Pointer hovers a node or edge, or clicks a node"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "isolated_emphasis_or_inspector",
+            "type": "compact description, isolated emphasis, or right Inspector",
+            "label": "Description bubble on hover; persistent details on node click"
+          }
+        ],
+        "facets": [
+          {
+            "id": "hover_isolation",
+            "label": "Hover isolation",
+            "value": "Hover opens the target element's compact description while visual emphasis remains isolated to that element and never spreads to connected edges"
+          },
+          {
+            "id": "click_details",
+            "label": "Click details",
+            "value": "Clicking a node always reveals its detail Inspector on the right"
+          },
+          {
+            "id": "edge_explicitness",
+            "label": "Explicit edge emphasis",
+            "value": "An edge is emphasized only when that edge is selected"
+          },
+          {
+            "id": "details_navigation",
+            "label": "Details navigation",
+            "value": "Grounded files remain available from the selected node's Inspector"
+          }
+        ]
+      },
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "note_positioning",
+      "label": "Viewport-aware side placement",
+      "x": 390,
+      "y": 80,
+      "state": "committed",
+      "note": "Compute a clamped stage-relative position and choose right or left from unobstructed canvas space.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "note_popover",
+      "label": "Graph-element description popover",
+      "x": 390,
+      "y": 170,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "Show a compact title, description, and grounded-file footer beside the hovered node or edge; node descriptions remain editable by double-click.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "note_editing",
+      "label": "Double-click note editor",
+      "x": 390,
+      "y": 260,
+      "state": "committed",
+      "specType": "module",
+      "note": "Edit multiline text in place; save on blur or Ctrl/Cmd+Enter and cancel with Escape.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "note_hover_wiring",
+      "label": "Element hover-description wiring",
+      "x": 650,
+      "y": 170,
+      "state": "committed",
+      "specType": "module",
+      "note": "Connect node and edge pointer targets to the compact description card while keeping visual emphasis isolated and preserving the cursor bridge.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "grounded_file_footer",
+      "label": "Grounded-file note footer",
+      "x": 650,
+      "y": 270,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "A separated footer lists each grounded file once and opens the selected path in the existing code editor without triggering note editing.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "edge_hover_description",
+      "label": "Edge hover descriptions",
+      "x": 650,
+      "y": 360,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "Use an edge note or description when present, otherwise explain the labeled relationship between its endpoint nodes.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "node_hover_emphasis",
+      "label": "Isolated node hover emphasis",
+      "x": 650,
+      "y": 70,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "A dedicated thin perimeter appears on the hovered node without changing its body, central light, or neighboring edges.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "click_inspector_details",
+      "label": "Click reveals right Inspector",
+      "x": 880,
+      "y": 150,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "A deliberate node click selects the node and opens the right Inspector for persistent details and grounded-file navigation.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "emphasis_tests",
+      "label": "Graph emphasis behavior tests",
+      "x": 880,
+      "y": 60,
+      "state": "committed",
+      "specType": "test-scope",
+      "note": "Pure interaction rules prove that node hover cannot imply edge emphasis and endpoint selection is not edge selection.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "position_feeds_popover",
+      "from": "note_positioning",
+      "to": "note_popover",
+      "type": "directed",
+      "state": "committed",
+      "label": "positions"
+    },
+    {
+      "id": "popover_opens_editor",
+      "from": "note_popover",
+      "to": "note_editing",
+      "type": "directed",
+      "state": "committed",
+      "label": "double-click"
+    },
+    {
+      "id": "hover_isolation_proof",
+      "from": "note_hover_wiring",
+      "to": "emphasis_tests",
+      "type": "directed",
+      "state": "committed",
+      "label": "proves isolation",
+      "informationType": "hover and selection emphasis state"
+    },
+    {
+      "id": "click_inspector_proof",
+      "from": "note_hover_wiring",
+      "to": "click_inspector_details",
+      "type": "directed",
+      "state": "committed",
+      "label": "click reveals details",
+      "informationType": "selected node identity"
+    },
+    {
+      "id": "wiring_shows_edge_popover",
+      "from": "note_hover_wiring",
+      "to": "edge_hover_description",
+      "type": "directed",
+      "state": "committed",
+      "label": "shows relationship",
+      "informationType": "hovered edge identity and description"
+    },
+    {
+      "id": "popover_lists_grounding",
+      "from": "note_popover",
+      "to": "grounded_file_footer",
+      "type": "directed",
+      "state": "committed",
+      "label": "lists grounded files",
+      "informationType": "deduplicated grounded file paths"
+    }
+  ],
+  "groups": [
+    {
+      "id": "inline_note_feature",
+      "label": "Inline note interaction",
+      "color": "#4da3ff",
+      "nodes": [
+        "node_note_contract",
+        "note_positioning",
+        "note_popover",
+        "note_editing",
+        "note_hover_wiring",
+        "grounded_file_footer",
+        "edge_hover_description",
+        "node_hover_emphasis",
+        "click_inspector_details",
+        "emphasis_tests"
+      ],
+      "edges": [
+        "position_feeds_popover",
+        "popover_opens_editor",
+        "hover_isolation_proof",
+        "click_inspector_proof",
+        "wiring_shows_edge_popover",
+        "popover_lists_grounding"
+      ],
+      "note": "A compact editable annotation layer that does not enlarge the graph node itself."
+    }
+  ]
+}

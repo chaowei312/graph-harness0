@@ -1,0 +1,47 @@
+---
+title: "Interactive feature graph"
+description: "A focused, interactive Graph Harness feature proposal view."
+page-layout: full
+format:
+  html:
+    css: graph-viewer.css
+    toc: false
+    smooth-scroll: false
+---
+
+```{=html}
+<div class="graph-viewer-shell" id="publicGraphViewer" aria-label="Interactive feature graph">
+<svg id="svg" class="graph-viewer-canvas" role="application" aria-label="Interactive graph; drag to pan and use the wheel to zoom">
+  <g id="world"></g>
+</svg>
+
+<div id="graphStatus" class="graph-status" role="status">Loading feature graph…</div>
+
+<aside id="graphDetail" class="graph-detail" hidden>
+  <span id="graphDetailType" class="graph-detail-type"></span>
+  <strong id="graphDetailTitle"></strong>
+  <p id="graphDetailText"></p>
+  <a id="graphDetailLink" href="#" hidden>Open subgraph</a>
+</aside>
+
+<section id="proposalDock" class="proposal-dock" aria-label="Local proposal discussion">
+  <button id="proposalExpand" class="proposal-expand" type="button" aria-expanded="false" aria-controls="proposalHistory" title="Expand local discussion">
+    <span></span><span></span><span></span>
+  </button>
+  <div id="proposalHistory" class="proposal-history" hidden>
+    <header>
+      <div><span class="proposal-kicker">Local proposal</span><h1 id="proposalTitle">Discussion</h1></div>
+      <button id="proposalClose" type="button" aria-label="Collapse discussion">×</button>
+    </header>
+    <p class="proposal-notice">Drafts stay in this browser. Agent review is not connected in this demo.</p>
+    <div id="proposalMessages" class="proposal-messages" aria-live="polite"></div>
+  </div>
+  <form id="proposalForm" class="proposal-form">
+    <label class="visually-hidden" for="proposalInput">Write a feature proposal</label>
+    <textarea id="proposalInput" rows="1" placeholder="Discuss this feature…"></textarea>
+    <button id="proposalSend" type="submit" aria-label="Save local proposal draft">Send</button>
+  </form>
+</section>
+<script type="module" src="graph-viewer.js"></script>
+</div>
+```

@@ -1,0 +1,664 @@
+{
+  "title": "World view - node type atlas and group models",
+  "graphType": "graph",
+  "specVersion": 1,
+  "nodes": [
+    {
+      "id": "world_hub",
+      "label": "World view",
+      "x": 80,
+      "y": 255,
+      "state": "committed",
+      "mediaType": "world",
+      "note": "Front-page atlas for graph-constrained content: one visible representative per node type, plus higher-level models for study, project, and organization workflows.",
+      "dominantModality": "world"
+    },
+    {
+      "id": "type_concept",
+      "label": "Concept",
+      "x": 245,
+      "y": 95,
+      "state": "committed",
+      "mediaType": "concept",
+      "note": "A concept node is defined by its relationships to other concepts, content, policies, and workflows.",
+      "dominantModality": "text"
+    },
+    {
+      "id": "type_image",
+      "label": "Image",
+      "x": 385,
+      "y": 95,
+      "state": "committed",
+      "mediaType": "image",
+      "note": "Image-dominant content, such as a moodboard, diagram, screenshot, scan, or visual proof artifact.",
+      "dominantModality": "image"
+    },
+    {
+      "id": "type_video",
+      "label": "Video",
+      "x": 525,
+      "y": 95,
+      "state": "committed",
+      "mediaType": "video",
+      "note": "Video-dominant content, such as a lecture clip, demo recording, experiment walkthrough, or meeting excerpt.",
+      "dominantModality": "video"
+    },
+    {
+      "id": "type_audio",
+      "label": "Audio",
+      "x": 665,
+      "y": 95,
+      "state": "committed",
+      "mediaType": "music",
+      "note": "Audio-dominant content, including voice notes, music, oral explanation, field recordings, or podcast-style instruction.",
+      "dominantModality": "audio"
+    },
+    {
+      "id": "type_data",
+      "label": "Dataset",
+      "x": 868,
+      "y": 242,
+      "state": "committed",
+      "mediaType": "dataset",
+      "note": "Structured traces, files, measurements, embeddings, test results, or evaluation corpora attached to graph nodes.",
+      "dominantModality": "dataset"
+    },
+    {
+      "id": "type_prompt",
+      "label": "Prompt / spec",
+      "x": 245,
+      "y": 275,
+      "state": "committed",
+      "mediaType": "prompt",
+      "note": "A prompt/spec node expresses intended behavior, task constraints, or user-facing design intent.",
+      "dominantModality": "text"
+    },
+    {
+      "id": "type_hidden",
+      "label": "Hidden state",
+      "x": 380,
+      "y": 280,
+      "state": "committed",
+      "mediaType": "hidden",
+      "note": "Latent/private attributes are available to trusted policies or agents but are not necessarily visible to users.",
+      "dominantModality": "latent"
+    },
+    {
+      "id": "type_policy",
+      "label": "Policy gate",
+      "x": 534,
+      "y": 279,
+      "state": "committed",
+      "mediaType": "policy",
+      "note": "Policy nodes constrain access, workflow permissions, publication scope, review duties, and privacy rules.",
+      "dominantModality": "symbolic"
+    },
+    {
+      "id": "type_agent",
+      "label": "Scoped agent",
+      "x": 679,
+      "y": 287,
+      "state": "committed",
+      "mediaType": "agent",
+      "note": "An agent can traverse or summarize graph neighborhoods under fixed APIs, team roles, and policy boundaries.",
+      "dominantModality": "api"
+    },
+    {
+      "id": "type_index",
+      "label": "Contribution index",
+      "x": 385,
+      "y": 435,
+      "state": "committed",
+      "mediaType": "contributor",
+      "note": "Evidence for reputation, learning progress, accepted contributions, review quality, and role-based trust.",
+      "dominantModality": "index"
+    },
+    {
+      "id": "type_bounty",
+      "label": "Reward / bounty",
+      "x": 610,
+      "y": 432,
+      "state": "committed",
+      "mediaType": "bounty",
+      "note": "A funded or tokenized task that can be exposed to eligible members through policy and referral constraints.",
+      "dominantModality": "reward"
+    },
+    {
+      "id": "model_textbook",
+      "label": "Textbook model",
+      "x": 145,
+      "y": 565,
+      "state": "committed",
+      "mediaType": "textbook",
+      "note": "A textbook becomes a graph: chapters, concepts, examples, attempts, solutions, hints, videos, and contribution rewards.",
+      "dominantModality": "graph"
+    },
+    {
+      "id": "model_study_group",
+      "label": "Study group",
+      "x": 315,
+      "y": 565,
+      "state": "committed",
+      "mediaType": "study",
+      "note": "Members can join a textbook neighborhood, contribute solutions, receive guided hints, and unlock proof content through real attempts.",
+      "dominantModality": "group"
+    },
+    {
+      "id": "model_project_group",
+      "label": "Project group",
+      "x": 495,
+      "y": 565,
+      "state": "committed",
+      "mediaType": "project",
+      "note": "A temporary feature/client graph gathers the relevant branch, responsible engineer, chief engineer, schedule, and management brief.",
+      "dominantModality": "workflow"
+    },
+    {
+      "id": "model_organization",
+      "label": "Organization",
+      "x": 685,
+      "y": 565,
+      "state": "committed",
+      "mediaType": "organization",
+      "note": "Organization nodes connect teams, permissions, manuals, meetings, project graphs, privacy zones, and accountable agents.",
+      "dominantModality": "social graph"
+    },
+    {
+      "id": "service_github",
+      "label": "GitHub",
+      "x": 880,
+      "y": 92,
+      "state": "committed",
+      "mediaType": "endpoint",
+      "note": "A public provider sign is centered inside the same transparent graph bubble used by semantic nodes.",
+      "sign": "github",
+      "dominantModality": "api",
+      "binding": {
+        "provider": "github"
+      }
+    },
+    {
+      "id": "service_youtube",
+      "label": "YouTube",
+      "x": 880,
+      "y": 420,
+      "state": "committed",
+      "mediaType": "video",
+      "note": "The YouTube sign opens a usable creator catalog with canonical external video links, contributor note nodes, and a path into the identity / claim model.",
+      "sign": "youtube",
+      "dominantModality": "video",
+      "binding": {
+        "provider": "youtube"
+      }
+    },
+    {
+      "id": "demo_creator_veritasium",
+      "label": "Veritasium",
+      "x": 125,
+      "y": 790,
+      "state": "committed",
+      "mediaType": "contributor",
+      "note": "An explicitly unclaimed public channel identity. Open the subgraph for its full video-and-note catalog or use the external exit for YouTube.",
+      "sign": "youtube",
+      "dominantModality": "video",
+      "binding": {
+        "provider": "youtube"
+      }
+    },
+    {
+      "id": "demo_veritasium_collatz",
+      "label": "The Simplest Math Problem No One Can Solve",
+      "x": 350,
+      "y": 790,
+      "state": "committed",
+      "mediaType": "video",
+      "note": "Canonical YouTube reference with playback kept at the original source.",
+      "sign": "youtube",
+      "dominantModality": "video",
+      "binding": {
+        "provider": "youtube"
+      }
+    },
+    {
+      "id": "demo_veritasium_fundamental_flaw",
+      "label": "Math's Fundamental Flaw",
+      "x": 565,
+      "y": 790,
+      "state": "committed",
+      "mediaType": "video",
+      "note": "Canonical YouTube reference with playback kept at the original source.",
+      "sign": "youtube",
+      "dominantModality": "video",
+      "binding": {
+        "provider": "youtube"
+      }
+    },
+    {
+      "id": "demo_veritasium_black_balls",
+      "label": "Why Are 96,000,000 Black Balls on This Reservoir?",
+      "x": 785,
+      "y": 790,
+      "state": "committed",
+      "mediaType": "video",
+      "note": "Canonical YouTube reference with playback kept at the original source.",
+      "sign": "youtube",
+      "dominantModality": "video",
+      "binding": {
+        "provider": "youtube"
+      }
+    },
+    {
+      "id": "demo_creator_3blue1brown",
+      "label": "3Blue1Brown",
+      "x": 125,
+      "y": 990,
+      "state": "committed",
+      "mediaType": "contributor",
+      "note": "An explicitly unclaimed public channel identity. Open the subgraph for its full video-and-note catalog or use the external exit for YouTube.",
+      "sign": "youtube",
+      "dominantModality": "video",
+      "binding": {
+        "provider": "youtube"
+      }
+    },
+    {
+      "id": "demo_threeblueonebrown_neural_network",
+      "label": "But what is a neural network?",
+      "x": 350,
+      "y": 990,
+      "state": "committed",
+      "mediaType": "video",
+      "note": "Canonical YouTube reference with playback kept at the original source.",
+      "sign": "youtube",
+      "dominantModality": "video",
+      "binding": {
+        "provider": "youtube"
+      }
+    },
+    {
+      "id": "demo_threeblueonebrown_calculus",
+      "label": "The essence of calculus",
+      "x": 565,
+      "y": 990,
+      "state": "committed",
+      "mediaType": "video",
+      "note": "Canonical YouTube reference with playback kept at the original source.",
+      "sign": "youtube",
+      "dominantModality": "video",
+      "binding": {
+        "provider": "youtube"
+      }
+    },
+    {
+      "id": "demo_threeblueonebrown_fourier",
+      "label": "But what is the Fourier Transform?",
+      "x": 785,
+      "y": 990,
+      "state": "committed",
+      "mediaType": "video",
+      "note": "Canonical YouTube reference with playback kept at the original source.",
+      "sign": "youtube",
+      "dominantModality": "video",
+      "binding": {
+        "provider": "youtube"
+      }
+    },
+    {
+      "id": "world_note",
+      "label": "Demo front page",
+      "x": -110,
+      "y": 828,
+      "state": "committed",
+      "note": "- This page begins as a **node-type atlas**, with one visible example of each primitive.\n- Public provider examples show GitHub and YouTube signs inside reusable transparent bubbles.\n- Model nodes show how those primitives compose into textbook/study groups, project groups, and organizations.\n- The dedicated **external creator video demo** box contains three canonical videos each from Veritasium and 3Blue1Brown.\n- Select a demo video and use its external exit to play on the original YouTube page.\n- Use the World street HUD to filter by ICI level or dominant modality."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_world_concept",
+      "from": "world_hub",
+      "to": "type_concept",
+      "type": "directed",
+      "state": "committed",
+      "label": "defines",
+      "note": ""
+    },
+    {
+      "id": "e_world_image",
+      "from": "world_hub",
+      "to": "type_image",
+      "type": "directed",
+      "state": "committed",
+      "label": "modality",
+      "note": ""
+    },
+    {
+      "id": "e_world_video",
+      "from": "world_hub",
+      "to": "type_video",
+      "type": "directed",
+      "state": "committed",
+      "label": "modality",
+      "note": ""
+    },
+    {
+      "id": "e_world_audio",
+      "from": "world_hub",
+      "to": "type_audio",
+      "type": "directed",
+      "state": "committed",
+      "label": "modality",
+      "note": ""
+    },
+    {
+      "id": "e_world_data",
+      "from": "world_hub",
+      "to": "type_data",
+      "type": "directed",
+      "state": "committed",
+      "label": "evidence",
+      "note": ""
+    },
+    {
+      "id": "e_world_prompt",
+      "from": "world_hub",
+      "to": "type_prompt",
+      "type": "directed",
+      "state": "committed",
+      "label": "instruction",
+      "note": ""
+    },
+    {
+      "id": "e_world_hidden",
+      "from": "world_hub",
+      "to": "type_hidden",
+      "type": "directed",
+      "state": "committed",
+      "label": "latent",
+      "note": ""
+    },
+    {
+      "id": "e_world_policy",
+      "from": "world_hub",
+      "to": "type_policy",
+      "type": "directed",
+      "state": "committed",
+      "label": "constraint",
+      "note": ""
+    },
+    {
+      "id": "e_world_agent",
+      "from": "world_hub",
+      "to": "type_agent",
+      "type": "directed",
+      "state": "committed",
+      "label": "acts under",
+      "note": ""
+    },
+    {
+      "id": "e_world_index",
+      "from": "world_hub",
+      "to": "type_index",
+      "type": "directed",
+      "state": "committed",
+      "label": "credit",
+      "note": ""
+    },
+    {
+      "id": "e_world_bounty",
+      "from": "world_hub",
+      "to": "type_bounty",
+      "type": "directed",
+      "state": "committed",
+      "label": "reward",
+      "note": ""
+    },
+    {
+      "id": "e_world_github",
+      "from": "world_hub",
+      "to": "service_github",
+      "type": "directed",
+      "state": "committed",
+      "label": "public provider",
+      "note": ""
+    },
+    {
+      "id": "e_world_youtube",
+      "from": "world_hub",
+      "to": "service_youtube",
+      "type": "directed",
+      "state": "committed",
+      "label": "public provider",
+      "note": ""
+    },
+    {
+      "id": "e_demo_veritasium_collatz",
+      "from": "demo_creator_veritasium",
+      "to": "demo_veritasium_collatz",
+      "type": "directed",
+      "state": "committed",
+      "label": "published"
+    },
+    {
+      "id": "e_demo_veritasium_fundamental_flaw",
+      "from": "demo_creator_veritasium",
+      "to": "demo_veritasium_fundamental_flaw",
+      "type": "directed",
+      "state": "committed",
+      "label": "published"
+    },
+    {
+      "id": "e_demo_veritasium_black_balls",
+      "from": "demo_creator_veritasium",
+      "to": "demo_veritasium_black_balls",
+      "type": "directed",
+      "state": "committed",
+      "label": "published"
+    },
+    {
+      "id": "e_demo_threeblueonebrown_neural_network",
+      "from": "demo_creator_3blue1brown",
+      "to": "demo_threeblueonebrown_neural_network",
+      "type": "directed",
+      "state": "committed",
+      "label": "published"
+    },
+    {
+      "id": "e_demo_threeblueonebrown_calculus",
+      "from": "demo_creator_3blue1brown",
+      "to": "demo_threeblueonebrown_calculus",
+      "type": "directed",
+      "state": "committed",
+      "label": "published"
+    },
+    {
+      "id": "e_demo_threeblueonebrown_fourier",
+      "from": "demo_creator_3blue1brown",
+      "to": "demo_threeblueonebrown_fourier",
+      "type": "directed",
+      "state": "committed",
+      "label": "published"
+    },
+    {
+      "id": "e_book_study",
+      "from": "model_textbook",
+      "to": "model_study_group",
+      "type": "directed",
+      "state": "committed",
+      "label": "hosts",
+      "note": ""
+    },
+    {
+      "id": "e_study_index",
+      "from": "model_study_group",
+      "to": "type_index",
+      "type": "directed",
+      "state": "committed",
+      "label": "credits",
+      "note": ""
+    },
+    {
+      "id": "e_project_agent",
+      "from": "model_project_group",
+      "to": "type_agent",
+      "type": "directed",
+      "state": "committed",
+      "label": "orchestrates",
+      "note": ""
+    },
+    {
+      "id": "e_project_policy",
+      "from": "model_project_group",
+      "to": "type_policy",
+      "type": "directed",
+      "state": "committed",
+      "label": "scoped by",
+      "note": ""
+    },
+    {
+      "id": "e_org_project",
+      "from": "model_organization",
+      "to": "model_project_group",
+      "type": "directed",
+      "state": "committed",
+      "label": "contains",
+      "note": ""
+    },
+    {
+      "id": "e_org_policy",
+      "from": "model_organization",
+      "to": "type_policy",
+      "type": "directed",
+      "state": "committed",
+      "label": "governs",
+      "note": ""
+    },
+    {
+      "id": "e_bounty_policy",
+      "from": "type_bounty",
+      "to": "type_policy",
+      "type": "directed",
+      "state": "committed",
+      "label": "eligibility",
+      "note": ""
+    },
+    {
+      "id": "e_hidden_policy",
+      "from": "type_hidden",
+      "to": "type_policy",
+      "type": "directed",
+      "state": "committed",
+      "label": "revealed by",
+      "note": ""
+    }
+  ],
+  "groups": [
+    {
+      "id": "g_unique_types",
+      "label": "unique primitive node types",
+      "color": "#22d3ee",
+      "nodes": [
+        "type_concept",
+        "type_image",
+        "type_video",
+        "type_audio",
+        "type_data",
+        "type_prompt",
+        "type_hidden",
+        "type_policy",
+        "type_agent",
+        "type_index",
+        "type_bounty"
+      ],
+      "edges": [
+        "e_world_concept",
+        "e_world_image",
+        "e_world_video",
+        "e_world_audio",
+        "e_world_data",
+        "e_world_prompt",
+        "e_world_hidden",
+        "e_world_policy",
+        "e_world_agent",
+        "e_world_index",
+        "e_world_bounty"
+      ],
+      "note": "The front page keeps one representative of each primitive node type so visitors can understand the vocabulary quickly."
+    },
+    {
+      "id": "g_application_models",
+      "label": "application models",
+      "color": "#f59e0b",
+      "nodes": [
+        "model_textbook",
+        "model_study_group",
+        "model_project_group",
+        "model_organization"
+      ],
+      "edges": [
+        "e_book_study",
+        "e_project_agent",
+        "e_project_policy",
+        "e_org_project"
+      ],
+      "note": "Higher-level group models compose primitive nodes into education, project, and organization workflows."
+    },
+    {
+      "id": "g_governance_layer",
+      "label": "governance / credit / agent layer",
+      "color": "#39d98a",
+      "nodes": [
+        "type_policy",
+        "type_hidden",
+        "type_agent",
+        "type_index",
+        "type_bounty",
+        "model_organization"
+      ],
+      "edges": [
+        "e_org_policy",
+        "e_bounty_policy",
+        "e_hidden_policy",
+        "e_study_index"
+      ],
+      "note": "The same graph representation supports privacy gates, scoped APIs, reward contracts, and contribution evidence."
+    },
+    {
+      "id": "g_public_services",
+      "label": "public signs",
+      "color": "#8bb9dc",
+      "nodes": [
+        "service_github",
+        "service_youtube"
+      ],
+      "edges": [
+        "e_world_github",
+        "e_world_youtube"
+      ],
+      "note": "Public provider identity uses one static SVG sign inside the shared bubble membrane; the graph renderer stays provider-neutral."
+    },
+    {
+      "id": "g_external_creator_video_demo",
+      "label": "external creator video demo · opens original YouTube",
+      "color": "#8b5cf6",
+      "nodes": [
+        "demo_creator_veritasium",
+        "demo_veritasium_collatz",
+        "demo_veritasium_fundamental_flaw",
+        "demo_veritasium_black_balls",
+        "demo_creator_3blue1brown",
+        "demo_threeblueonebrown_neural_network",
+        "demo_threeblueonebrown_calculus",
+        "demo_threeblueonebrown_fourier"
+      ],
+      "edges": [
+        "e_demo_veritasium_collatz",
+        "e_demo_veritasium_fundamental_flaw",
+        "e_demo_veritasium_black_balls",
+        "e_demo_threeblueonebrown_neural_network",
+        "e_demo_threeblueonebrown_calculus",
+        "e_demo_threeblueonebrown_fourier"
+      ],
+      "note": "A compact public-reference demo: creator identity at left, three source-preserving video links per row, and no claim that the channels are already platform members."
+    }
+  ]
+}

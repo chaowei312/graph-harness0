@@ -1,0 +1,243 @@
+{
+  "title": "Risk scoring — ML pipeline",
+  "graphType": "ml-pipeline",
+  "specVersion": 1,
+  "nodes": [
+    {
+      "id": "ml_event_source",
+      "label": "Activity records",
+      "x": -320,
+      "y": 0,
+      "state": "committed",
+      "specType": "data-source",
+      "mediaType": "data-source",
+      "note": "The pipeline reads a versioned activity view through the existing database boundary.",
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "ml_feature_module",
+      "label": "Feature builder",
+      "x": -150,
+      "y": 0,
+      "state": "committed",
+      "specType": "module",
+      "mediaType": "module",
+      "note": "Deterministic project-health features derived from the versioned activity view.",
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "ml_model_service",
+      "label": "Risk model",
+      "x": 20,
+      "y": 0,
+      "state": "committed",
+      "specType": "ml-service",
+      "mediaType": "ml-service",
+      "note": "Versioned model boundary with an explicit feature contract and explainable score output.",
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "ml_evaluation_gate",
+      "label": "Evaluation gate",
+      "x": 190,
+      "y": 0,
+      "state": "committed",
+      "specType": "function",
+      "mediaType": "module",
+      "note": "Fixed evaluation boundary. Its pentagon is ground truth: one input electrode accepts a candidate risk score, one reinforced output corner emits an approved score with explanation, and three facets enforce privacy, evidence, and traceability. Make it elastic before changing the contract.",
+      "constraint": "fixed",
+      "contract": {
+        "inputs": [
+          {
+            "id": "ml_e3-input",
+            "label": "Risk model",
+            "type": "candidate risk score",
+            "edge": "ml_e3",
+            "node": "ml_model_service"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "ml_e4-output",
+            "label": "Score endpoint",
+            "type": "approved score + explanation",
+            "edge": "ml_e4",
+            "node": "ml_score_endpoint"
+          }
+        ],
+        "facets": [
+          {
+            "id": "privacy",
+            "label": "Privacy",
+            "value": "raw activity never leaves this boundary"
+          },
+          {
+            "id": "evidence",
+            "label": "Evidence",
+            "value": "every approval includes an explanation"
+          },
+          {
+            "id": "reproducibility",
+            "label": "Traceability",
+            "value": "every decision traces to versioned inputs"
+          }
+        ]
+      },
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "ml_score_endpoint",
+      "label": "Score endpoint",
+      "x": 360,
+      "y": 0,
+      "state": "committed",
+      "specType": "endpoint",
+      "mediaType": "endpoint",
+      "note": "Internal endpoint exposes the approved risk score and its explanation to product modules.",
+      "binding": {
+        "provider": "internal"
+      },
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "ml_explanation_spec",
+      "label": "Explanation wording",
+      "x": 360,
+      "y": -92,
+      "state": "committed",
+      "note": "Elastic product-language spec grounded to the response boundary; its wording may adapt without changing the fixed information contract.",
+      "constraint": "elastic",
+      "grounding": {
+        "key": "javascript",
+        "label": "JavaScript",
+        "color": "#facc15",
+        "inner": "#fff08a",
+        "outer": "#4b3b02",
+        "extension": "mjs"
+      }
+    },
+    {
+      "id": "ml_review_spec",
+      "label": "Human review path",
+      "x": 360,
+      "y": 92,
+      "state": "ghost",
+      "note": "Open question: decide when a score should route to a person instead of being delivered automatically.",
+      "constraint": "elastic"
+    }
+  ],
+  "edges": [
+    {
+      "id": "ml_e1",
+      "from": "ml_event_source",
+      "to": "ml_feature_module",
+      "type": "directed",
+      "state": "committed",
+      "label": "versioned view",
+      "informationType": "versioned activity view",
+      "constraint": "fixed"
+    },
+    {
+      "id": "ml_e2",
+      "from": "ml_feature_module",
+      "to": "ml_model_service",
+      "type": "directed",
+      "state": "committed",
+      "label": "feature vector"
+    },
+    {
+      "id": "ml_e3",
+      "from": "ml_model_service",
+      "to": "ml_evaluation_gate",
+      "type": "directed",
+      "state": "committed",
+      "label": "candidate score",
+      "informationType": "candidate risk score"
+    },
+    {
+      "id": "ml_e4",
+      "from": "ml_evaluation_gate",
+      "to": "ml_score_endpoint",
+      "type": "directed",
+      "state": "committed",
+      "label": "approved contract",
+      "informationType": "approved score + explanation"
+    },
+    {
+      "id": "ml_e5",
+      "from": "ml_score_endpoint",
+      "to": "ml_explanation_spec",
+      "type": "directed",
+      "state": "committed",
+      "label": "presentation"
+    },
+    {
+      "id": "ml_e6",
+      "from": "ml_review_spec",
+      "to": "ml_score_endpoint",
+      "type": "directed",
+      "state": "ghost",
+      "label": "possible review"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ml_g1",
+      "label": "Feature contract",
+      "color": "#245f7c",
+      "nodes": [
+        "ml_event_source",
+        "ml_feature_module"
+      ],
+      "edges": []
+    },
+    {
+      "id": "ml_g2",
+      "label": "Inference contract",
+      "color": "#334f78",
+      "nodes": [
+        "ml_model_service",
+        "ml_evaluation_gate",
+        "ml_score_endpoint",
+        "ml_explanation_spec",
+        "ml_review_spec"
+      ],
+      "edges": []
+    }
+  ]
+}

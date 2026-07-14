@@ -1,0 +1,151 @@
+{
+  "title": "Node material finishes — dim bubbles and pyramid stone",
+  "graphType": "graph",
+  "specVersion": 10,
+  "nodes": [
+    {
+      "id": "bubble-finish",
+      "label": "Dim internal bubble light",
+      "x": 0,
+      "y": 0,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "Round graph nodes use a translucent 2D membrane with restrained internal light and one shared thin white non-glowing outer hairline. Concept nodes share one radius; semantically larger media nodes retain their footprint. The hairline is the connection boundary where edges terminate. Distinct grounded file types appear as a capped cluster of colored light sources near the center.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "compact-direction-cues",
+      "label": "Compact edge arrows",
+      "x": 160,
+      "y": -130,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "Directed edges use one thin normal path and a small midpoint arrowhead. Test-status beads remain readable, while fixed-flow seals and heavy glow are removed.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "stone-finish",
+      "label": "Pyramid-stone polygon finish",
+      "x": 320,
+      "y": 0,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "Fixed polygons receive alternating triangular planes, a mineral-grain overlay, an emphasized outer bevel, and a recessed central seal without changing their contract behavior.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "semantic-sign-finish",
+      "label": "Static signs in transparent bubbles",
+      "x": 330,
+      "y": 180,
+      "state": "committed",
+      "specType": "user-interface",
+      "note": "Round nodes resolve an explicit sign, public provider, or semantic type to one centered SVG symbol. Symbols are defined once and reused; the provider mark may approach or slightly cross the inner membrane while remaining inside the shared outer hairline.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    },
+    {
+      "id": "finish-verification",
+      "label": "Material browser verification",
+      "x": 160,
+      "y": 190,
+      "state": "committed",
+      "specType": "test-scope",
+      "note": "Compile, run browser-side tests, and visually inspect representative bubbles and fixed polygons on the mock-enterprise page with no console regressions.",
+      "grounding": {
+        "key": "typescript",
+        "label": "TypeScript",
+        "color": "#38bdf8",
+        "inner": "#a4e5ff",
+        "outer": "#063552",
+        "extension": "ts"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "bubble-proof",
+      "from": "bubble-finish",
+      "to": "finish-verification",
+      "type": "directed",
+      "state": "committed",
+      "label": "verify appearance",
+      "informationType": "bubble finish evidence"
+    },
+    {
+      "id": "arrow-proof",
+      "from": "compact-direction-cues",
+      "to": "finish-verification",
+      "type": "directed",
+      "state": "committed",
+      "label": "verify hierarchy",
+      "informationType": "direction cue evidence"
+    },
+    {
+      "id": "semantic-sign-proof",
+      "from": "semantic-sign-finish",
+      "to": "finish-verification",
+      "type": "directed",
+      "state": "committed",
+      "label": "verify reusable signs",
+      "informationType": "static SVG sign evidence"
+    },
+    {
+      "id": "stone-proof",
+      "from": "stone-finish",
+      "to": "finish-verification",
+      "type": "directed",
+      "state": "committed",
+      "label": "verify appearance",
+      "informationType": "stone finish evidence"
+    }
+  ],
+  "groups": [
+    {
+      "id": "finish-layer",
+      "label": "Style-only material layer",
+      "color": "#8192a6",
+      "nodes": [
+        "bubble-finish",
+        "compact-direction-cues",
+        "stone-finish",
+        "semantic-sign-finish",
+        "finish-verification"
+      ],
+      "edges": [
+        "bubble-proof",
+        "arrow-proof",
+        "stone-proof",
+        "semantic-sign-proof"
+      ],
+      "note": "A graph-clarity layer for compact nodes, restrained contract emphasis, and thin directed edges."
+    }
+  ]
+}
